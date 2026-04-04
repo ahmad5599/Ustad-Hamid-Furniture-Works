@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Contact Ustad Hamid Furniture Works | Get a Free Quote';
+const description =
+  'Call, WhatsApp, or submit your project details to get a same-day carpentry quote in Lahore.';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Do you work across all areas of Lahore?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Ustad Hamid Furniture Works travels to all areas of Lahore including DHA, Gulberg, Johar Town, Model Town, Bahria Town, Cantt, and beyond. Call 0323-4702353 or WhatsApp 0300-4830866.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can you build furniture from a photo I found online?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Absolutely. We regularly build pieces from photos and internet references. Send the image on WhatsApp at 0300-4830866 for same-day cost and timeline guidance.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What materials do you work with?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We work with solid wood, laminated board, Lasani board, UV board, foam board, MDF, and PVC trims. We recommend the right material based on your budget and use case.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you repair or renovate old furniture?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Repair, renovation, polish, and full poshish of old furniture are core services. We can restore worn furniture to look new again.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I get a quote?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Call 0323-4702353 or WhatsApp 0300-4830866 with photos or project details. You will usually receive a fair estimate the same day.',
+      },
+    },
+  ],
+};
+
+const faqSchemaJson = JSON.stringify(faqSchema);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="top-spacer"></div>
+
+  <section class="section section-walnut">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="eyebrow" data-i18n="contact.getInTouch">Get In Touch</span>
+          <h2 data-i18n="contact.heading">Let's Build Something Together</h2>
+          <p data-i18n="contact.sub">
+            Tell us what you need or just send a photo. Ustad Hamid will get back to you with a fair quote, usually the
+            same day.
+          </p>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label" data-i18n="contact.callUs">Call Us</div>
+              <div class="contact-item-value"><a href="tel:03234702353" style="color:var(--cream)">0323-4702353</a></div>
+              <div class="contact-item-note" data-i18n="contact.callHours">Mon-Sat, 9 AM - 7 PM</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">💬</div>
+            <div>
+              <div class="contact-item-label" data-i18n="contact.whatsapp">WhatsApp</div>
+              <div class="contact-item-value">
+                <a href="https://wa.me/923004830866" style="color:var(--cream)" target="_blank" rel="noreferrer">
+                  0300-4830866
+                </a>
+              </div>
+              <div class="contact-item-note" data-i18n="contact.whatsappNote">Send photos, describe your project, get a quote fast.</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label" data-i18n="contact.location">Location</div>
+              <div class="contact-item-value" data-i18n="contact.locationValue">Dharampura, Lahore</div>
+              <div class="contact-item-note" data-i18n="contact.locationNote">We travel to all areas of Lahore.</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⭐</div>
+            <div>
+              <div class="contact-item-label" data-i18n="contact.gbp">Google Business Profile</div>
+              <div class="contact-item-value">
+                <a href="https://share.google/tR33OX8kJfrBA62JG" style="color:var(--cream)" target="_blank" rel="noreferrer">
+                  Ustad Hamid Furniture Works
+                </a>
+              </div>
+              <div class="contact-item-note" data-i18n="contact.gbpNote">View profile, location details, and customer reviews.</div>
+            </div>
+          </div>
+          <div style="margin-top:32px;padding:20px;background:rgba(201,149,58,0.08);border:1px solid rgba(201,149,58,0.2);border-radius:4px">
+            <div style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:700">
+              <span data-i18n="contact.tip">Tip - Fastest Response</span>
+            </div>
+            <p style="font-size:0.88rem;color:rgba(242,232,213,0.6);line-height:1.6" data-i18n="contact.tipText">
+              Send your project photo directly on WhatsApp for the fastest quote. Even a rough internet image is enough;
+              Ustad Hamid will tell you the cost and timeline within hours.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3 data-i18n="contact.formTitle">Request a Free Quote</h3>
+          <p data-i18n="contact.formSub">Fill in the form and we will contact you shortly.</p>
+          <form id="quoteForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quoteName" data-i18n="contact.name">Your Name</label>
+                <input id="quoteName" name="name" type="text" placeholder="Full name" data-i18n-placeholder="contact.name" required />
+              </div>
+              <div class="form-group">
+                <label for="quotePhone" data-i18n="contact.phone">Phone Number</label>
+                <input id="quotePhone" name="phone" type="tel" placeholder="03XX-XXXXXXX" data-i18n-placeholder="contact.phone" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="quoteArea" data-i18n="contact.area">Area in Lahore</label>
+              <input id="quoteArea" name="area" type="text" placeholder="e.g. DHA, Gulberg, Johar Town" data-i18n-placeholder="contact.area" required />
+            </div>
+            <div class="form-group">
+              <label for="quoteService" data-i18n="contact.service">Service Needed</label>
+              <select id="quoteService" name="service" required>
+                <option value="" data-i18n-en="Select a service..." data-i18n-ur="سروس منتخب کریں...">Select a service...</option>
+                <option data-i18n-en="Custom Wardrobe" data-i18n-ur="کسٹم الماری">Custom Wardrobe</option>
+                <option data-i18n-en="Kitchen Cabinets" data-i18n-ur="کچن کیبنٹس">Kitchen Cabinets</option>
+                <option data-i18n-en="Bedroom Furniture Set" data-i18n-ur="بیڈروم فرنیچر سیٹ">Bedroom Furniture Set</option>
+                <option data-i18n-en="TV / Media Wall" data-i18n-ur="ٹی وی / میڈیا وال">TV / Media Wall</option>
+                <option data-i18n-en="Office Furniture" data-i18n-ur="آفس فرنیچر">Office Furniture</option>
+                <option data-i18n-en="Doors" data-i18n-ur="دروازے">Doors</option>
+                <option data-i18n-en="Showcase / Display Unit" data-i18n-ur="شوکیس / ڈسپلے یونٹ">Showcase / Display Unit</option>
+                <option data-i18n-en="Wall Panelling / PVC Trim" data-i18n-ur="وال پینلنگ / پی وی سی ٹرم">Wall Panelling / PVC Trim</option>
+                <option data-i18n-en="Wood Flooring" data-i18n-ur="ووڈ فلورنگ">Wood Flooring</option>
+                <option data-i18n-en="Furniture Polish / Poshish" data-i18n-ur="فرنیچر پالش / پوشیش">Furniture Polish / Poshish</option>
+                <option data-i18n-en="Repair / Renovation" data-i18n-ur="مرمت / رینوویشن">Repair / Renovation</option>
+                <option data-i18n-en="Build from Photo" data-i18n-ur="تصویر سے تیاری">Build from Photo</option>
+                <option data-i18n-en="Other" data-i18n-ur="دیگر">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="quoteDescription" data-i18n="contact.description">Project Description</label>
+              <textarea
+                id="quoteDescription"
+                name="description"
+                placeholder="Describe what you need, size, material preference, room type, or just your idea."
+                data-i18n-placeholder="contact.description"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="quoteSubmit" data-i18n="contact.submit">Send Quote Request</button>
+          </form>
+          <p style="font-size:0.75rem;color:rgba(242,232,213,0.3);text-align:center;margin-top:12px" data-i18n="contact.submitNote">
+            Submit opens WhatsApp with your quote details. You can also call directly:
+          </p>
+          <p style="font-size:0.75rem;color:rgba(242,232,213,0.3);text-align:center;margin-top:6px">
+            <a href="tel:03234702353" style="color:var(--gold)">0323-4702353</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="max-width:900px">
+      <span class="eyebrow" data-i18n="contact.faqEyebrow">Frequently Asked Questions</span>
+      <h2 class="section-title" style="margin-bottom:12px" data-i18n="contact.faqTitle">Common Questions Before You Book</h2>
+      <p class="section-sub" style="margin-bottom:36px" data-i18n="contact.faqSub">
+        Quick answers for clients in Lahore planning furniture or renovation work.
+      </p>
+
+      <div class="testimonials-grid" style="grid-template-columns:1fr;gap:14px">
+        <div class="testimonial-card faq-card fade-up" style="padding:22px">
+          <h3 style="font-size:1rem;margin-bottom:8px" data-i18n-en="Do you work across all areas of Lahore?" data-i18n-ur="کیا آپ لاہور کے تمام علاقوں میں کام کرتے ہیں؟">Do you work across all areas of Lahore?</h3>
+          <p style="margin:0;color:var(--muted)" data-i18n-en="Yes. Ustad Hamid Furniture Works travels to all areas of Lahore including DHA, Gulberg, Johar Town, Model Town, Bahria Town, Cantt, and nearby localities." data-i18n-ur="جی ہاں۔ استاد حمید فرنیچر ورکس لاہور کے تمام علاقوں جیسے DHA، گلبرگ، جوہر ٹاؤن، ماڈل ٹاؤن، بحریہ ٹاؤن، کینٹ اور قریبی علاقوں میں سروس دیتا ہے۔">
+            Yes. Ustad Hamid Furniture Works travels to all areas of Lahore including DHA, Gulberg, Johar Town,
+            Model Town, Bahria Town, Cantt, and nearby localities.
+          </p>
+        </div>
+        <div class="testimonial-card faq-card fade-up" style="padding:22px">
+          <h3 style="font-size:1rem;margin-bottom:8px" data-i18n-en="Can you build furniture from online photos?" data-i18n-ur="کیا آپ آن لائن تصاویر سے فرنیچر بنا سکتے ہیں؟">Can you build furniture from online photos?</h3>
+          <p style="margin:0;color:var(--muted)" data-i18n-en="Yes. Share any internet or Pinterest reference and the team can build a matching design with your chosen materials and budget." data-i18n-ur="جی ہاں۔ انٹرنیٹ یا Pinterest کی کوئی بھی تصویر شیئر کریں، ٹیم آپ کے منتخب میٹریل اور بجٹ کے مطابق وہی ڈیزائن بنا سکتی ہے۔">
+            Yes. Share any internet or Pinterest reference and the team can build a matching design with your chosen
+            materials and budget.
+          </p>
+        </div>
+        <div class="testimonial-card faq-card fade-up" style="padding:22px">
+          <h3 style="font-size:1rem;margin-bottom:8px" data-i18n-en="Do you offer repair and polish services?" data-i18n-ur="کیا آپ مرمت اور پالش کی سروس دیتے ہیں؟">Do you offer repair and polish services?</h3>
+          <p style="margin:0;color:var(--muted)" data-i18n-en="Yes. Repair, renovation, polish, and full poshish are available for old furniture to restore finish and durability." data-i18n-ur="جی ہاں۔ پرانے فرنیچر کے لیے مرمت، رینوویشن، پالش اور مکمل پوشیش دستیاب ہے تاکہ فنش اور مضبوطی بحال ہو۔">
+            Yes. Repair, renovation, polish, and full poshish are available for old furniture to restore finish and
+            durability.
+          </p>
+        </div>
+        <div class="testimonial-card faq-card fade-up" style="padding:22px">
+          <h3 style="font-size:1rem;margin-bottom:8px" data-i18n-en="What is the fastest way to get a quote?" data-i18n-ur="قیمت معلوم کرنے کا تیز ترین طریقہ کیا ہے؟">What is the fastest way to get a quote?</h3>
+          <p style="margin:0;color:var(--muted)" data-i18n-en="Send photos and details on WhatsApp at 0300-4830866 or call 0323-4702353 for a same-day estimate in most cases." data-i18n-ur="0300-4830866 پر واٹس ایپ کے ذریعے تصاویر اور تفصیل بھیجیں یا 0323-4702353 پر کال کریں؛ عموماً اسی دن قیمت مل جاتی ہے۔">
+            Send photos and details on WhatsApp at 0300-4830866 or call 0323-4702353 for a same-day estimate in most
+            cases.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={faqSchemaJson}></script>
+
+  <script is:inline>
+    const quoteForm = document.getElementById('quoteForm');
+    const quoteSubmit = document.getElementById('quoteSubmit');
+
+    if (quoteForm && quoteSubmit) {
+      quoteForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(quoteForm);
+        const payload = {
+          name: (formData.get('name') || '').toString().trim(),
+          phone: (formData.get('phone') || '').toString().trim(),
+          area: (formData.get('area') || '').toString().trim(),
+          service: (formData.get('service') || '').toString().trim(),
+          description: (formData.get('description') || '').toString().trim(),
+        };
+
+        const quoteMessage = [
+          'Assalam o Alaikum Ustad Hamid,',
+          '',
+          'I need a furniture quote:',
+          `Name: ${payload.name}`,
+          `Phone: ${payload.phone}`,
+          `Area: ${payload.area}`,
+          `Service: ${payload.service}`,
+          `Project Details: ${payload.description}`,
+        ].join('\n');
+
+        const currentLang = document.documentElement.lang === 'ur' ? 'ur' : 'en';
+        quoteSubmit.textContent = currentLang === 'ur' ? 'واٹس ایپ کھولی جا رہی ہے...' : 'Opening WhatsApp...';
+        window.open(`https://wa.me/923004830866?text=${encodeURIComponent(quoteMessage)}`, '_blank', 'noopener,noreferrer');
+        quoteForm.reset();
+        quoteSubmit.textContent = currentLang === 'ur' ? 'واٹس ایپ میں ڈرافٹ تیار ہے' : 'Quote Draft Opened in WhatsApp';
+      });
+    }
+  </script>
+</BaseLayout>

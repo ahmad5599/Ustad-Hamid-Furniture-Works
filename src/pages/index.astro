@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+
+const title = 'Ustad Hamid Furniture Works - Master Carpenter Lahore | Est. 1984';
+const description =
+	'40+ years of expert carpentry in Lahore. Custom wardrobes, kitchens, beds, TV walls, office furniture and more.';
+
+const featuredServices = [
+	{
+		icon: '🪵',
+		title: 'Home Furniture',
+		urTitle: 'گھریلو فرنیچر',
+		description:
+			'Wardrobes, beds, dressing tables, showcase units, TV media walls, and doors built exactly to size.',
+		urDescription:
+			'الماریاں، بیڈز، ڈریسنگ ٹیبلز، شوکیس یونٹس، ٹی وی میڈیا والز اور دروازے درست سائز کے مطابق تیار کیے جاتے ہیں۔',
+		tags: ['Wardrobes', 'Beds', 'Showcases'],
+		urTags: ['الماریاں', 'بیڈز', 'شوکیس'],
+		className: ''
+	},
+	{
+		icon: '🍳',
+		title: 'Kitchen Interiors',
+		urTitle: 'کچن انٹیریئرز',
+		description:
+			'Full kitchen cabinet sets and overhead units built with laminate, wood, or UV boards as per your choice.',
+		urDescription:
+			'آپ کی پسند کے مطابق لیمینیٹ، لکڑی یا یو وی بورڈ میں مکمل کچن کیبنٹ سیٹس اور اوورہیڈ یونٹس تیار کیے جاتے ہیں۔',
+		tags: ['Cabinets', 'Modular', 'Custom'],
+		urTags: ['کیبنٹس', 'ماڈیولر', 'کسٹم'],
+		className: 'stagger-1'
+	},
+	{
+		icon: '🏢',
+		title: 'Office & Commercial',
+		urTitle: 'آفس اور کمرشل',
+		description:
+			'Reception counters, office desks, and full fit-outs for banks, hospitals, and corporate spaces.',
+		urDescription:
+			'ریسیپشن کاؤنٹرز، آفس ڈیسک اور بینکس، ہسپتالوں اور کارپوریٹ مقامات کے لیے مکمل فِٹ آؤٹس۔',
+		tags: ['Offices', 'Banks', 'Hospitals'],
+		urTags: ['آفس', 'بینکس', 'ہسپتال'],
+		className: 'stagger-2'
+	},
+	{
+		icon: '📐',
+		title: 'Wall Work & Flooring',
+		urTitle: 'وال ورک اور فلورنگ',
+		description:
+			'PVC corner trims, wall panelling, decorative TV walls, and wood flooring with complete interior finishing.',
+		urDescription:
+			'پی وی سی کارنر ٹرمز، وال پینلنگ، ڈیکوریٹو ٹی وی والز اور ووڈ فلورنگ مکمل انٹیریئر فنشنگ کے ساتھ۔',
+		tags: ['Panelling', 'PVC Trims', 'Flooring'],
+		urTags: ['پینلنگ', 'پی وی سی ٹرمز', 'فلورنگ'],
+		className: 'stagger-3'
+	},
+	{
+		icon: '🔧',
+		title: 'Repair & Renovation',
+		urTitle: 'مرمت اور رینوویشن',
+		description: 'Old furniture restored with polish and poshish so existing pieces look brand new again.',
+		urDescription: 'پرانے فرنیچر کو پالش اور پوشیش کے ذریعے نئے جیسا بحال کیا جاتا ہے۔',
+		tags: ['Polish', 'Poshish', 'Restore'],
+		urTags: ['پالش', 'پوشیش', 'ریسٹور'],
+		className: ''
+	},
+	{
+		icon: '📱',
+		title: 'Build from Any Image',
+		urTitle: 'کسی بھی تصویر سے تیاری',
+		description:
+			'Found something on Pinterest or Google? Send the photo and Ustad Hamid will build it to match.',
+		urDescription:
+			'Pinterest یا Google پر کچھ پسند آیا؟ تصویر بھیجیں، استاد حمید ویسا ہی بنا دیں گے۔',
+		tags: ['Custom', 'Any Design', 'Photo Reference'],
+		urTags: ['کسٹم', 'ہر ڈیزائن', 'تصویری حوالہ'],
+		className: 'stagger-1'
+	}
+];
+
+const testimonials = [
+	{
+		quote:
+			'Ustad Hamid built our entire office interior for our bank branch. The quality is outstanding and he finished on time.',
+		urQuote:
+			'استاد حمید نے ہماری بینک برانچ کا مکمل آفس انٹیریئر تیار کیا۔ معیار بہت اعلیٰ تھا اور کام وقت پر مکمل ہوا۔',
+		name: 'Apna Microfinance Bank',
+		title: 'Branch Interior Project, Lahore',
+		urTitle: 'برانچ انٹیریئر پروجیکٹ، لاہور',
+		avatar: 'AM',
+		className: ''
+	},
+	{
+		quote:
+			'I sent him a photo of a wardrobe from Pinterest. He built it exactly as I imagined. The laminate finish is perfect.',
+		urQuote:
+			'میں نے Pinterest سے الماری کی تصویر بھیجی۔ انہوں نے بالکل ویسا ہی بنا دیا جیسا میں چاہتی تھی۔ لیمینیٹ فنش بہترین تھا۔',
+		name: 'Sadia N.',
+		title: 'Custom Wardrobe, DHA Lahore',
+		urTitle: 'کسٹم الماری، ڈی ایچ اے لاہور',
+		avatar: 'SN',
+		className: 'stagger-1'
+	},
+	{
+		quote:
+			'Ustad Hamid renovated all furniture in our waiting areas. Professional work, clean finish, and excellent coordination.',
+		urQuote:
+			'استاد حمید نے ہمارے ویٹنگ ایریاز کا تمام فرنیچر رینوویٹ کیا۔ پیشہ ورانہ کام، صاف فنش اور بہترین کوآرڈینیشن۔',
+		name: 'Baloch Hospital',
+		title: 'Furniture Renovation, Lahore',
+		urTitle: 'فرنیچر رینوویشن، لاہور',
+		avatar: 'BH',
+		className: 'stagger-2'
+	}
+];
+---
+
+<BaseLayout title={title} description={description}>
+	<section class="hero">
+		<div class="hero-texture"></div>
+		<div class="container">
+			<div class="hero-content">
+				<div class="hero-est">
+					<div class="hero-est-line"></div>
+					<span>Est. 1984 · Dharampura, Lahore</span>
+					<div class="hero-est-line"></div>
+				</div>
+				<h1>Master Craftsmanship,<br /><em>Built to Last Forever.</em></h1>
+				<p class="hero-sub" data-i18n="home.heroSub">
+					Custom furniture, complete interiors, and expert carpentry across Lahore, delivered by Ustad Hamid with
+					40 years of mastery in wood, laminate, and beyond.
+				</p>
+				<div class="hero-actions">
+					<a href="/contact" class="btn btn-gold" data-i18n="home.quoteBtn">Get a Free Quote</a>
+					<a href="https://wa.me/923004830866" class="btn btn-outline" target="_blank" rel="noreferrer" data-i18n="home.whatsappBtn">
+						WhatsApp Us
+					</a>
+				</div>
+				<div class="hero-stats">
+					<div>
+						<div class="hero-stat-num">40+</div>
+						<div class="hero-stat-label" data-i18n="home.yearsExp">Years of Experience</div>
+					</div>
+					<div>
+						<div class="hero-stat-num">500+</div>
+						<div class="hero-stat-label" data-i18n="home.projectsDone">Projects Completed</div>
+					</div>
+					<div>
+						<div class="hero-stat-num">100%</div>
+						<div class="hero-stat-label" data-i18n="home.builtVision">Built to Your Vision</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="hero-scroll" role="button" tabindex="0" aria-label="Scroll down">
+			<span data-i18n="home.scroll">Scroll</span>
+			<div class="scroll-line"></div>
+		</div>
+	</section>
+
+	<div class="marquee-strip">
+		<div class="marquee-track">
+			<span class="marquee-item highlight">Greaves Pakistan</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Apna Microfinance Bank</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Cherat Packaging Limited</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item highlight">Baloch Hospital</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Arish Drywall</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Prof. Dr. Humayun Iqbal Khan</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item highlight">Dr. Ausaf Ahmed Baloch</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Army Major Perwaiz</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item highlight">Greaves Pakistan</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Apna Microfinance Bank</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Cherat Packaging Limited</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item highlight">Baloch Hospital</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Arish Drywall</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Prof. Dr. Humayun Iqbal Khan</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item highlight">Dr. Ausaf Ahmed Baloch</span>
+			<span class="marquee-item">·</span>
+			<span class="marquee-item">Army Major Perwaiz</span>
+			<span class="marquee-item">·</span>
+		</div>
+	</div>
+
+	<section class="section section-alt">
+		<div class="container">
+			<span class="eyebrow" data-i18n="home.whatWeBuild">What We Build</span>
+			<h2 class="section-title" data-i18n="home.servicesTitle">Every Room. Every Piece. Every Material.</h2>
+			<p class="section-sub" style="margin-bottom:48px" data-i18n="home.servicesSub">
+				From a single wardrobe to a full office fit-out, if you can find it online, Ustad Hamid can build it.
+			</p>
+			<div class="services-grid">
+				{featuredServices.map((service) => <ServiceCard {...service} />)}
+			</div>
+			<div style="text-align:center;margin-top:36px">
+				<a href="/services" class="btn btn-outline-dark" data-i18n="home.viewAllServices">View All Services</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-dark">
+		<div class="container">
+			<span class="eyebrow" data-i18n="home.whyChoose">Why Choose Us</span>
+			<h2 style="color:var(--cream);margin-bottom:12px" data-i18n-en="The Ustad Hamid Difference" data-i18n-ur="استاد حمید کا منفرد معیار">
+				The Ustad Hamid Difference
+			</h2>
+			<p style="color:rgba(242,232,213,0.55);margin-bottom:52px;max-width:520px" data-i18n-en="Four decades of skill, thousands of satisfied homes, and a simple promise: your vision, built perfectly." data-i18n-ur="چار دہائیوں کا ہنر، ہزاروں مطمئن گھر، اور ایک سادہ وعدہ: آپ کا ڈیزائن بہترین معیار کے ساتھ۔">
+				Four decades of skill, thousands of satisfied homes, and a simple promise: your vision, built perfectly.
+			</p>
+			<div class="why-grid">
+				<div class="why-card fade-up">
+					<div class="why-num">01</div>
+					<h3 data-i18n-en="40+ Years of Mastery" data-i18n-ur="40+ سالہ مہارت">40+ Years of Mastery</h3>
+					<p data-i18n-en="Since 1984, Ustad Hamid has been perfecting the craft one wardrobe, one kitchen, one home at a time." data-i18n-ur="1984 سے استاد حمید ایک الماری، ایک کچن اور ایک گھر کے ساتھ مسلسل معیار بہتر کرتے آئے ہیں۔">Since 1984, Ustad Hamid has been perfecting the craft one wardrobe, one kitchen, one home at a time.</p>
+				</div>
+				<div class="why-card fade-up stagger-1">
+					<div class="why-num">02</div>
+					<h3 data-i18n-en="Build from Any Reference" data-i18n-ur="ہر حوالہ سے تیاری">Build from Any Reference</h3>
+					<p data-i18n-en="Show us a photo from anywhere on the internet and we will build it. No design is too unique." data-i18n-ur="انٹرنیٹ سے کوئی بھی تصویر دکھائیں، ہم ویسا ہی بنا دیتے ہیں۔ کوئی ڈیزائن مشکل نہیں۔">Show us a photo from anywhere on the internet and we will build it. No design is too unique.</p>
+				</div>
+				<div class="why-card fade-up stagger-2">
+					<div class="why-num">03</div>
+					<h3 data-i18n-en="Trusted by Major Names" data-i18n-ur="نمایاں اداروں کا اعتماد">Trusted by Major Names</h3>
+					<p data-i18n-en="Greaves Pakistan, Apna Microfinance Bank, and Baloch Hospital trusted us for quality work." data-i18n-ur="Greaves Pakistan، Apna Microfinance Bank اور Baloch Hospital نے معیاری کام کے لیے ہم پر اعتماد کیا۔">Greaves Pakistan, Apna Microfinance Bank, and Baloch Hospital trusted us for quality work.</p>
+				</div>
+				<div class="why-card fade-up stagger-3">
+					<div class="why-num">04</div>
+					<h3 data-i18n-en="We Come to You" data-i18n-ur="ہم آپ کے پاس آتے ہیں">We Come to You</h3>
+					<p data-i18n-en="Based in Dharampura, we travel to every corner of Lahore. Your location, our service." data-i18n-ur="دھرم پورہ سے لاہور کے ہر کونے تک سروس فراہم کرتے ہیں۔ آپ کی لوکیشن، ہماری سروس۔">Based in Dharampura, we travel to every corner of Lahore. Your location, our service.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow" data-i18n="home.clientStories">Client Stories</span>
+			<h2 class="section-title" style="margin-bottom:40px" data-i18n-en="What Our Clients Say" data-i18n-ur="ہمارے کلائنٹس کیا کہتے ہیں">What Our Clients Say</h2>
+			<div class="testimonials-grid">
+				{testimonials.map((testimonial) => <TestimonialCard {...testimonial} />)}
+			</div>
+		</div>
+	</section>
+
+	<section style="background:var(--gold);padding:60px 0">
+		<div class="container" style="text-align:center">
+			<span
+				style="font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--mahogany);display:block;margin-bottom:12px"
+			>
+				<span data-i18n="home.ready">Ready to Start?</span>
+			</span>
+			<h2 style="font-family:var(--serif);color:var(--walnut);margin-bottom:12px" data-i18n="home.readyTitle">
+				Show Us What You Want.<br />We'll Build It.
+			</h2>
+			<p style="color:rgba(30,18,10,0.65);margin-bottom:32px;max-width:460px;margin-left:auto;margin-right:auto" data-i18n="home.readySub">
+				Even if it is just a photo from the internet, call or WhatsApp Ustad Hamid today for same-day quotes and
+				honest pricing.
+			</p>
+			<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+				<a href="tel:03234702353" class="btn" style="background:var(--walnut);color:var(--cream);border:2px solid var(--walnut)" data-i18n="home.phoneBtn">
+					Phone: 0323-4702353
+				</a>
+				<a
+					href="https://wa.me/923004830866"
+					class="btn"
+					style="background:transparent;color:var(--walnut);border:2px solid var(--walnut)"
+					target="_blank"
+					rel="noreferrer"
+					data-i18n="home.whatsappBtn"
+				>
+					WhatsApp Us
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

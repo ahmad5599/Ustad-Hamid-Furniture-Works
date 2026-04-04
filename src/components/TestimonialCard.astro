@@ -1,0 +1,25 @@
+---
+interface Props {
+  quote: string;
+  urQuote: string;
+  name: string;
+  title: string;
+  urTitle: string;
+  avatar: string;
+  className?: string;
+}
+
+const { quote, urQuote, name, title, urTitle, avatar, className = '' } = Astro.props;
+---
+
+<div class={`testimonial-card fade-up ${className}`.trim()}>
+  <div class="testimonial-stars">★★★★★</div>
+  <p class="testimonial-text" data-i18n-en={`"${quote}"`} data-i18n-ur={`"${urQuote}"`}>&quot;{quote}&quot;</p>
+  <div class="testimonial-author">
+    <div class="testimonial-avatar">{avatar}</div>
+    <div>
+      <div class="testimonial-name">{name}</div>
+      <div class="testimonial-title" data-i18n-en={title} data-i18n-ur={urTitle}>{title}</div>
+    </div>
+  </div>
+</div>

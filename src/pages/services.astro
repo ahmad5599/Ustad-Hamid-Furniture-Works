@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const title = 'Carpentry Services in Lahore | Ustad Hamid Furniture Works';
+const description =
+  'Custom wardrobes, kitchens, office furniture, TV walls, doors, flooring, and renovation services across Lahore.';
+
+const services = [
+  {
+    icon: '🪵',
+    title: 'Custom Wardrobes',
+    urTitle: 'کسٹم الماریاں',
+    description:
+      'Built to your exact dimensions in any material, wood, Lasani, laminate, UV board. Sliding doors, hinged, walk-in, all custom.',
+    urDescription:
+      'آپ کے درست سائز کے مطابق لکڑی، لسانی، لیمینیٹ یا یو وی بورڈ میں تیار کی جاتی ہیں۔ سلائیڈنگ، ہنجڈ اور واک اِن سب دستیاب۔',
+    tags: ['All Materials', 'Any Size'],
+    urTags: ['تمام میٹریل', 'ہر سائز'],
+    className: ''
+  },
+  {
+    icon: '🛏️',
+    title: 'Beds & Bedroom Sets',
+    urTitle: 'بیڈ اور بیڈروم سیٹس',
+    description: 'Platform beds, panel beds, storage beds, complete bedroom furniture sets designed and built together.',
+    urDescription: 'پلیٹ فارم بیڈ، پینل بیڈ، اسٹوریج بیڈ اور مکمل بیڈروم سیٹ ایک ساتھ ڈیزائن اور تیار کیے جاتے ہیں۔',
+    tags: ['Beds', 'Side Tables', 'Sets'],
+    urTags: ['بیڈ', 'سائیڈ ٹیبلز', 'سیٹس'],
+    className: 'stagger-1'
+  },
+  {
+    icon: '🍳',
+    title: 'Kitchen Cabinets & Units',
+    urTitle: 'کچن کیبنٹس اور یونٹس',
+    description: 'Full modular kitchen sets including overhead cabinets, base units, and island counters.',
+    urDescription: 'مکمل ماڈیولر کچن سیٹس جن میں اوورہیڈ کیبنٹس، بیس یونٹس اور آئلینڈ کاؤنٹر شامل ہیں۔',
+    tags: ['Modular', 'Laminate', 'Wood'],
+    urTags: ['ماڈیولر', 'لیمینیٹ', 'لکڑی'],
+    className: 'stagger-2'
+  },
+  {
+    icon: '📺',
+    title: 'TV / Media Walls',
+    urTitle: 'ٹی وی / میڈیا والز',
+    description: 'Designed-to-fit TV wall units with LED grooves, shelving, and storage, built-in or freestanding.',
+    urDescription: 'ایل ای ڈی گرووز، شیلفنگ اور اسٹوریج کے ساتھ ٹی وی وال یونٹس، بلٹ اِن یا فری اسٹینڈنگ۔',
+    tags: ['LED Grooves', 'With Storage'],
+    urTags: ['ایل ای ڈی گرووز', 'اسٹوریج کے ساتھ'],
+    className: 'stagger-3'
+  },
+  {
+    icon: '🏢',
+    title: 'Office Furniture',
+    urTitle: 'آفس فرنیچر',
+    description: 'Executive desks, meeting tables, reception counters, and full office interiors for any size space.',
+    urDescription: 'ایگزیکٹو ڈیسک، میٹنگ ٹیبل، ریسیپشن کاؤنٹر اور ہر سائز کے لیے مکمل آفس انٹیریئر۔',
+    tags: ['Corporate', 'Banks', 'Hospitals'],
+    urTags: ['کارپوریٹ', 'بینکس', 'ہسپتال'],
+    className: ''
+  },
+  {
+    icon: '🚪',
+    title: 'Doors',
+    urTitle: 'دروازے',
+    description: 'Interior and exterior wooden doors, solid wood, laminated, or veneered. New installation or replacement.',
+    urDescription: 'انٹیریئر اور ایکسٹیریئر لکڑی کے دروازے، سالڈ ووڈ، لیمینیٹڈ یا وینیرڈ۔ نئی انسٹالیشن یا تبدیلی۔',
+    tags: ['Interior', 'Exterior', 'Custom'],
+    urTags: ['انٹیریئر', 'ایکسٹیریئر', 'کسٹم'],
+    className: 'stagger-1'
+  },
+  {
+    icon: '🪞',
+    title: 'Showcase & Display Units',
+    urTitle: 'شوکیس اور ڈسپلے یونٹس',
+    description: 'Drawing room showcases, crockery units, and display shelving in classic and contemporary designs.',
+    urDescription: 'ڈرائنگ روم شوکیس، کراکری یونٹس اور ڈسپلے شیلفنگ کلاسک اور جدید ڈیزائنز میں۔',
+    tags: ['Crockery', 'Display', 'Glass'],
+    urTags: ['کراکری', 'ڈسپلے', 'گلاس'],
+    className: 'stagger-2'
+  },
+  {
+    icon: '🪑',
+    title: 'Sofas & Seating Frames',
+    urTitle: 'صوفہ اور سیٹنگ فریمز',
+    description: 'Wooden sofa frames and lounge furniture with custom sizes, shapes, and finishes to match your space.',
+    urDescription: 'لکڑی کے صوفہ فریم اور لاؤنج فرنیچر، آپ کی جگہ کے مطابق کسٹم سائز، شیپ اور فنش میں۔',
+    tags: ['Frames', 'Custom Sizes'],
+    urTags: ['فریمز', 'کسٹم سائز'],
+    className: 'stagger-3'
+  },
+  {
+    icon: '📐',
+    title: 'Wall Panelling & PVC Trims',
+    urTitle: 'وال پینلنگ اور پی وی سی ٹرمز',
+    description: 'Decorative wall panelling, PVC corner trims, edge finishing, and full wall surface work.',
+    urDescription: 'ڈیکوریٹو وال پینلنگ، پی وی سی کارنر ٹرمز، ایج فنشنگ اور مکمل وال سرفیس ورک۔',
+    tags: ['Panelling', 'PVC', 'Edging'],
+    urTags: ['پینلنگ', 'پی وی سی', 'ایجنگ'],
+    className: ''
+  },
+  {
+    icon: '🌳',
+    title: 'Wood Flooring',
+    urTitle: 'ووڈ فلورنگ',
+    description: 'Solid wood and engineered wood floor installation, including subfloor prep and finishing.',
+    urDescription: 'سالڈ ووڈ اور انجینئرڈ ووڈ فلور کی انسٹالیشن، سب فلور تیاری اور فنشنگ سمیت۔',
+    tags: ['Solid Wood', 'Installation'],
+    urTags: ['سالڈ ووڈ', 'انسٹالیشن'],
+    className: 'stagger-1'
+  },
+  {
+    icon: '✨',
+    title: 'Polish & Poshish',
+    urTitle: 'پالش اور پوشیش',
+    description: 'Furniture refinishing, French polish, lacquer, PU finish, and traditional poshish for old and new pieces.',
+    urDescription: 'فرنیچر ری فِنشنگ، فرنچ پالش، لیکر، پی یو فنش اور پرانے و نئے فرنیچر کے لیے روایتی پوشیش۔',
+    tags: ['French Polish', 'Lacquer', 'Restore'],
+    urTags: ['فرنچ پالش', 'لیکر', 'ریسٹور'],
+    className: 'stagger-2'
+  },
+  {
+    icon: '📱',
+    title: 'Built from Any Photo',
+    urTitle: 'کسی بھی تصویر سے تیار',
+    description: 'Found a design online? Send the photo on WhatsApp. Ustad Hamid will build it to match.',
+    urDescription: 'آن لائن کوئی ڈیزائن پسند آیا؟ تصویر واٹس ایپ کریں، استاد حمید ویسا ہی بنا دیں گے۔',
+    tags: ['Any Design', 'Photo to Build'],
+    urTags: ['ہر ڈیزائن', 'تصویر سے تیاری'],
+    className: 'stagger-3'
+  }
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="top-spacer"></div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow" data-i18n-en="Complete Services" data-i18n-ur="مکمل سروسز">Complete Services</span>
+      <h2 class="section-title" data-i18n-en="Everything in Wood & Carpentry" data-i18n-ur="لکڑی اور کارپینٹری کا مکمل کام">Everything in Wood &amp; Carpentry</h2>
+      <p class="section-sub" style="margin-bottom:52px" data-i18n-en="If it is made of wood, laminate, board, or fitted into a wall, Ustad Hamid builds it, repairs it, or installs it." data-i18n-ur="اگر کام لکڑی، لیمینیٹ یا بورڈ سے متعلق ہے، یا دیوار میں فٹ ہونا ہے، استاد حمید اسے بناتے، مرمت کرتے یا انسٹال کرتے ہیں۔">
+        If it is made of wood, laminate, board, or fitted into a wall, Ustad Hamid builds it, repairs it, or installs
+        it.
+      </p>
+      <div class="services-grid">
+        {services.map((service) => <ServiceCard {...service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <span class="eyebrow" data-i18n-en="Materials" data-i18n-ur="میٹریل">Materials</span>
+      <h2 class="section-title" data-i18n-en="What We Work With" data-i18n-ur="ہم کن میٹریلز پر کام کرتے ہیں">What We Work With</h2>
+      <p class="section-sub" style="margin-bottom:40px" data-i18n-en="We advise you on the best material for your budget and use. No upselling, just honest recommendations." data-i18n-ur="ہم آپ کے بجٹ اور استعمال کے مطابق بہترین میٹریل تجویز کرتے ہیں۔ غیر ضروری اپ سیل نہیں، صرف ایماندار رہنمائی۔">
+        We advise you on the best material for your budget and use. No upselling, just honest recommendations.
+      </p>
+      <div class="grid-4">
+        <div class="material-card">
+          <div class="material-card-icon">🌲</div>
+          <h4 data-i18n-en="Solid Wood" data-i18n-ur="سالڈ ووڈ">Solid Wood</h4>
+          <p data-i18n-en="Sheesham, deodar, and other natural woods for premium pieces." data-i18n-ur="شیشم، دیودار اور دیگر قدرتی لکڑیاں پریمیم کام کے لیے۔">Sheesham, deodar, and other natural woods for premium pieces.</p>
+        </div>
+        <div class="material-card">
+          <div class="material-card-icon">📋</div>
+          <h4 data-i18n-en="Laminated Board" data-i18n-ur="لیمینیٹڈ بورڈ">Laminated Board</h4>
+          <p data-i18n-en="Durable, budget-friendly, wide range of finishes and textures." data-i18n-ur="پائیدار، بجٹ فرینڈلی اور مختلف فنشز و ٹیکسچر کے ساتھ۔">Durable, budget-friendly, wide range of finishes and textures.</p>
+        </div>
+        <div class="material-card">
+          <div class="material-card-icon">💎</div>
+          <h4 data-i18n-en="Lasani / UV Board" data-i18n-ur="لسانی / یو وی بورڈ">Lasani / UV Board</h4>
+          <p data-i18n-en="High-gloss finish, water-resistant boards, ideal for kitchens and bathrooms." data-i18n-ur="ہائی گلاس فنش اور واٹر ریزسٹنٹ بورڈز، کچن اور باتھ روم کے لیے موزوں۔">High-gloss finish, water-resistant boards, ideal for kitchens and bathrooms.</p>
+        </div>
+        <div class="material-card">
+          <div class="material-card-icon">🔲</div>
+          <h4 data-i18n-en="Foam Board & PVC" data-i18n-ur="فوم بورڈ اور پی وی سی">Foam Board &amp; PVC</h4>
+          <p data-i18n-en="Lightweight options for decorative work, trims, and wall panelling." data-i18n-ur="ڈیکوریٹو کام، ٹرمز اور وال پینلنگ کے لیے ہلکے اور کارآمد آپشنز۔">Lightweight options for decorative work, trims, and wall panelling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+{
+  "name": "Ustad Hamid Furniture Works",
+  "short_name": "Ustad Hamid",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e120a",
+  "theme_color": "#1e120a",
+  "description": "Custom furniture and carpentry services in Lahore.",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

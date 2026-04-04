@@ -1,0 +1,45 @@
+---
+const pathname = Astro.url.pathname;
+
+const links = [
+  { href: '/', label: 'Home', key: 'nav.home' },
+  { href: '/about', label: 'About', key: 'nav.about' },
+  { href: '/services', label: 'Services', key: 'nav.services' },
+  { href: '/portfolio', label: 'Portfolio', key: 'nav.portfolio' }
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+};
+---
+
+<nav class="nav" id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-main">Ustad Hamid <span>Furniture Works</span></div>
+        <div class="nav-logo-sub" data-i18n="nav.sub">Est. 1984 · Master Carpenter · Lahore</div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        {
+          links.map((link) => (
+            <a href={link.href} class={isActive(link.href) ? 'active' : ''} data-i18n={link.key}>
+              {link.label}
+            </a>
+          ))
+        }
+        <a href="/contact" class="nav-cta" data-i18n="nav.quote">Get a Quote</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang-switch="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="ur">اردو</button>
+        </div>
+      </div>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" data-i18n-aria="nav.openMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>

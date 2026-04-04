@@ -1,0 +1,133 @@
+---
+interface PortfolioItem {
+  category: 'home' | 'kitchen' | 'office' | 'renovation';
+  title: string;
+  urTitle: string;
+  subtitle: string;
+  urSubtitle: string;
+  placeholder: string;
+  urPlaceholder: string;
+  icon: string;
+  tall?: boolean;
+  background: string;
+}
+
+const items: PortfolioItem[] = [
+  {
+    category: 'home',
+    title: 'Custom Built-in Wardrobe',
+    urTitle: 'کسٹم بلٹ اِن الماری',
+    subtitle: 'Home Furniture · Lasani Board',
+    urSubtitle: 'گھریلو فرنیچر · لسانی بورڈ',
+    placeholder: 'Upload wardrobe photo here',
+    urPlaceholder: 'یہاں الماری کی تصویر اپ لوڈ کریں',
+    icon: '🪵',
+    background: 'linear-gradient(135deg,#3D1F0A,#7B3F2A)'
+  },
+  {
+    category: 'kitchen',
+    title: 'Modular Kitchen Set',
+    urTitle: 'ماڈیولر کچن سیٹ',
+    subtitle: 'Kitchen · UV Board',
+    urSubtitle: 'کچن · یو وی بورڈ',
+    placeholder: 'Upload kitchen photo here',
+    urPlaceholder: 'یہاں کچن کی تصویر اپ لوڈ کریں',
+    icon: '🍳',
+    tall: true,
+    background: 'linear-gradient(135deg,#2A1506,#5C3010)'
+  },
+  {
+    category: 'office',
+    title: 'Corporate Office Interior',
+    urTitle: 'کارپوریٹ آفس انٹیریئر',
+    subtitle: 'Office · Laminated Board',
+    urSubtitle: 'آفس · لیمینیٹڈ بورڈ',
+    placeholder: 'Upload office photo here',
+    urPlaceholder: 'یہاں آفس کی تصویر اپ لوڈ کریں',
+    icon: '🏢',
+    background: 'linear-gradient(135deg,#1A0E05,#3D2010)'
+  },
+  {
+    category: 'home',
+    title: 'TV Media Wall with Storage',
+    urTitle: 'اسٹوریج کے ساتھ ٹی وی میڈیا وال',
+    subtitle: 'Home Furniture · Custom Design',
+    urSubtitle: 'گھریلو فرنیچر · کسٹم ڈیزائن',
+    placeholder: 'Upload TV wall photo here',
+    urPlaceholder: 'یہاں ٹی وی وال کی تصویر اپ لوڈ کریں',
+    icon: '📺',
+    background: 'linear-gradient(135deg,#4A2010,#8B4A20)'
+  },
+  {
+    category: 'renovation',
+    title: 'Full Furniture Restoration',
+    urTitle: 'مکمل فرنیچر ریسٹوریشن',
+    subtitle: 'Repair & Polish · Poshish',
+    urSubtitle: 'مرمت اور پالش · پوشیش',
+    placeholder: 'Upload renovation photo here',
+    urPlaceholder: 'یہاں رینوویشن کی تصویر اپ لوڈ کریں',
+    icon: '✨',
+    background: 'linear-gradient(135deg,#2A1A08,#5C3A18)'
+  },
+  {
+    category: 'home',
+    title: 'Complete Bedroom Set',
+    urTitle: 'مکمل بیڈروم سیٹ',
+    subtitle: 'Home Furniture · Solid Wood',
+    urSubtitle: 'گھریلو فرنیچر · سالڈ ووڈ',
+    placeholder: 'Upload bedroom set photo here',
+    urPlaceholder: 'یہاں بیڈروم سیٹ کی تصویر اپ لوڈ کریں',
+    icon: '🛏️',
+    background: 'linear-gradient(135deg,#3D2008,#7A4018)'
+  }
+];
+---
+
+<div class="portfolio-filter">
+  <button class="filter-btn active" data-cat="all" data-i18n-en="All Work" data-i18n-ur="تمام کام">All Work</button>
+  <button class="filter-btn" data-cat="home" data-i18n-en="Home Furniture" data-i18n-ur="گھریلو فرنیچر">Home Furniture</button>
+  <button class="filter-btn" data-cat="kitchen" data-i18n-en="Kitchens" data-i18n-ur="کچنز">Kitchens</button>
+  <button class="filter-btn" data-cat="office" data-i18n-en="Office & Commercial" data-i18n-ur="آفس اور کمرشل">Office &amp; Commercial</button>
+  <button class="filter-btn" data-cat="renovation" data-i18n-en="Repair & Renovation" data-i18n-ur="مرمت اور رینوویشن">Repair &amp; Renovation</button>
+</div>
+
+<div class="portfolio-grid" id="portfolioGrid">
+  {
+    items.map((item) => (
+      <div
+        class={`portfolio-item ${item.tall ? 'tall' : ''}`.trim()}
+        data-cat={item.category}
+        style={`background:${item.background}`}
+      >
+        <div class="portfolio-placeholder">
+          <div class="portfolio-placeholder-icon">{item.icon}</div>
+          <p data-i18n-en={item.placeholder} data-i18n-ur={item.urPlaceholder}>{item.placeholder}</p>
+        </div>
+        <div class="portfolio-overlay">
+          <h4 data-i18n-en={item.title} data-i18n-ur={item.urTitle}>{item.title}</h4>
+          <span data-i18n-en={item.subtitle} data-i18n-ur={item.urSubtitle}>{item.subtitle}</span>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script is:inline>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      button.classList.add('active');
+
+      const category = button.getAttribute('data-cat');
+
+      portfolioItems.forEach((item) => {
+        const itemCategory = item.getAttribute('data-cat');
+        const shouldShow = category === 'all' || itemCategory === category;
+        item.style.display = shouldShow ? '' : 'none';
+      });
+    });
+  });
+</script>

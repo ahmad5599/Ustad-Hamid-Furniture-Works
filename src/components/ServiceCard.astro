@@ -1,0 +1,27 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  urTitle: string;
+  description: string;
+  urDescription: string;
+  tags: string[];
+  urTags: string[];
+  className?: string;
+}
+
+const { icon, title, urTitle, description, urDescription, tags, urTags, className = '' } = Astro.props;
+---
+
+<div class={`service-card fade-up ${className}`.trim()}>
+  <div class="service-icon">{icon}</div>
+  <h3 data-i18n-en={title} data-i18n-ur={urTitle}>{title}</h3>
+  <p data-i18n-en={description} data-i18n-ur={urDescription}>{description}</p>
+  <div class="service-tags">
+    {tags.map((tag, index) => (
+      <span class="service-tag" data-i18n-en={tag} data-i18n-ur={urTags[index] || tag}>
+        {tag}
+      </span>
+    ))}
+  </div>
+</div>

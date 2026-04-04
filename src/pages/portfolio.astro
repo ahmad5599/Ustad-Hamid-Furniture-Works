@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioGrid from '../components/PortfolioGrid.astro';
+
+const title = 'Portfolio | Ustad Hamid Furniture Works Lahore';
+const description =
+  'Browse custom wardrobes, kitchens, office projects, TV walls, and renovation work by Ustad Hamid Furniture Works.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="top-spacer"></div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow" data-i18n-en="Our Work" data-i18n-ur="ہمارا کام">Our Work</span>
+      <h2 class="section-title" data-i18n-en="Built by Ustad Hamid" data-i18n-ur="استاد حمید کا بنایا ہوا کام">Built by Ustad Hamid</h2>
+      <p class="section-sub" style="margin-bottom:36px" data-i18n-en="Every piece in our portfolio was built from scratch, many from photos the client brought to us." data-i18n-ur="ہمارے پورٹ فولیو کی ہر چیز ابتدا سے تیار کی گئی ہے، جن میں سے کئی کام کلائنٹ کی فراہم کردہ تصاویر سے بنائے گئے۔">
+        Every piece in our portfolio was built from scratch, many from photos the client brought to us.
+      </p>
+
+      <PortfolioGrid />
+
+      <div class="portfolio-cta">
+        <p data-i18n-en="Have something specific in mind? Send us a photo and we will build it for you." data-i18n-ur="آپ کے ذہن میں خاص ڈیزائن ہے؟ تصویر بھیجیں، ہم آپ کے لیے ویسا ہی بنائیں گے۔">Have something specific in mind? Send us a photo and we will build it for you.</p>
+        <a href="https://wa.me/923004830866" class="btn btn-gold" target="_blank" rel="noreferrer" data-i18n-en="Share Your Idea on WhatsApp" data-i18n-ur="واٹس ایپ پر اپنا ڈیزائن شیئر کریں">
+          Share Your Idea on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
