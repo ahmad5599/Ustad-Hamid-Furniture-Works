@@ -24,6 +24,14 @@ Expected result:
 ## 3) Deploy on Netlify
 This repo already includes netlify.toml.
 
+### Netlify UI values (Build settings screen)
+Use these exact values:
+1. Branch to deploy: main
+2. Base directory: leave empty
+3. Build command: npm run build
+4. Publish directory: dist
+5. Functions directory: netlify/functions (default is fine)
+
 ### Steps
 1. Push code to GitHub.
 2. In Netlify: Add new project -> Import from Git.
@@ -33,6 +41,12 @@ This repo already includes netlify.toml.
 - Publish directory: dist
 5. Deploy site.
 6. Open generated Netlify URL and test pages.
+
+### If Netlify still shows old dependency errors
+1. Open Deploys in Netlify.
+2. Click Trigger deploy.
+3. Choose Clear cache and deploy site.
+4. Confirm latest commit includes updated package-lock.json.
 
 ### Custom domain
 1. Netlify -> Site settings -> Domain management.
