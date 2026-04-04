@@ -15,5 +15,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
     "astro": "^5.14.0"
+  },
+  "overrides": {
+    "h3": "1.15.10"
   }
 }
