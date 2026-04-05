@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ustad Hamid — Business Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --walnut:   #1E120A;
+  --mahogany: #4A2C17;
+  --teak:     #8B5E3C;
+  --gold:     #C9953A;
+  --gold-lt:  #E8B86D;
+  --cream:    #F2E8D5;
+  --ivory:    #FAF7F0;
+  --serif:    'Playfair Display', Georgia, serif;
+  --sans:     'Lato', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family: var(--sans);
+  background: #2A2A2A;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 48px;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+}
+.ctrl-btn {
+  padding: 9px 20px;
+  border: 1px solid rgba(201,149,58,0.4);
+  border-radius: 2px;
+  background: transparent; color: rgba(242,232,213,0.6);
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.ctrl-btn:hover, .ctrl-btn.active { background: var(--gold); color: var(--walnut); border-color: var(--gold); }
+.section-header { color: rgba(201,149,58,0.7); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; }
+
+/* ── Card wrapper — standard business card 3.5" × 2" at 96dpi = 336 × 192px, shown at 2.5× ── */
+.card-pair { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.card-label { color: rgba(255,255,255,0.25); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; margin-bottom: 4px; }
+
+/* Standard business card size: 85mm × 55mm */
+.card {
+  width: 340px; height: 220px;
+  border-radius: 6px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.6), 0 8px 24px rgba(201,149,58,0.15);
+}
+
+/* ══ VARIANT A — Dark (Front) ══ */
+.card-front-dark {
+  background: var(--walnut);
+}
+.card-front-dark .bg-lines {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(201,149,58,0.04) 22px, rgba(201,149,58,0.04) 23px),
+    repeating-linear-gradient(0deg,   transparent, transparent 22px, rgba(201,149,58,0.04) 22px, rgba(201,149,58,0.04) 23px);
+}
+.card-front-dark .gold-edge {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+.card-front-dark .gold-edge-r {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(to bottom, transparent, rgba(201,149,58,0.3), transparent);
+}
+.card-front-dark .inner {
+  position: relative; z-index: 2;
+  padding: 24px 28px;
+  height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+}
+.card-front-dark .est-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.card-front-dark .est-line { flex: 1; height: 1px; background: linear-gradient(to right, rgba(201,149,58,0.5), transparent); }
+.card-front-dark .est-text { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(201,149,58,0.6); font-weight: 700; white-space: nowrap; }
+.card-front-dark .name-block { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.card-front-dark .title-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 3px; }
+.card-front-dark .name { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; color: var(--cream); line-height: 1.1; }
+.card-front-dark .name span { color: var(--gold); }
+.card-front-dark .tagline { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,232,213,0.4); margin-top: 6px; }
+.card-front-dark .divider { height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin: 0; }
+.card-front-dark .contact-row { display: flex; flex-direction: column; gap: 5px; }
+.card-front-dark .contact-item { display: flex; align-items: center; gap: 7px; }
+.card-front-dark .contact-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.card-front-dark .contact-text { font-size: 0.68rem; color: rgba(242,232,213,0.65); letter-spacing: 0.03em; }
+.card-front-dark .contact-text.highlight { color: var(--cream); font-weight: 700; }
+
+/* ══ VARIANT A — Dark (Back) ══ */
+.card-back-dark {
+  background: var(--mahogany);
+}
+.card-back-dark .inner {
+  height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 22px 28px;
+  position: relative; z-index: 2; text-align: center;
+}
+.card-back-dark .corner-tl, .card-back-dark .corner-tr,
+.card-back-dark .corner-bl, .card-back-dark .corner-br {
+  position: absolute; width: 22px; height: 22px;
+  border-color: rgba(201,149,58,0.35); border-style: solid;
+}
+.card-back-dark .corner-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
+.card-back-dark .corner-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+.card-back-dark .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; }
+.card-back-dark .corner-br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+.card-back-dark .monogram {
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 1.5px solid rgba(201,149,58,0.4);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+.card-back-dark .monogram span { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+.card-back-dark .back-name { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 2px; }
+.card-back-dark .back-name span { color: var(--gold); }
+.card-back-dark .back-tagline { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,232,213,0.4); margin-bottom: 14px; }
+.card-back-dark .back-line { width: 50px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0 auto 14px; }
+.card-back-dark .back-web { font-size: 0.68rem; color: rgba(242,232,213,0.5); letter-spacing: 0.04em; }
+.card-back-dark .back-web span { color: var(--gold); font-weight: 700; }
+.card-back-dark .services-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+.card-back-dark .s-tag { font-size: 0.52rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242,232,213,0.35); background: rgba(201,149,58,0.08); padding: 3px 7px; border-radius: 1px; }
+
+/* ══ VARIANT B — Cream (Light) Front ══ */
+.card-front-light {
+  background: var(--ivory);
+  border: 0.5px solid rgba(74,44,23,0.12);
+}
+.card-front-light .left-accent {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(to bottom, var(--gold), var(--mahogany));
+}
+.card-front-light .inner {
+  position: relative; z-index: 2;
+  padding: 22px 24px 22px 30px;
+  height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+}
+.card-front-light .est-row { display: flex; align-items: center; gap: 8px; }
+.card-front-light .est-text { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teak); font-weight: 700; }
+.card-front-light .est-line { flex: 1; height: 1px; background: rgba(139,94,60,0.2); }
+.card-front-light .name-block { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.card-front-light .title-label { font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+.card-front-light .name { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--mahogany); line-height: 1.1; }
+.card-front-light .name span { color: var(--gold); }
+.card-front-light .tagline { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teak); opacity: 0.7; margin-top: 5px; }
+.card-front-light .divider { height: 1px; background: linear-gradient(to right, var(--gold), rgba(139,94,60,0.1)); }
+.card-front-light .contact-row { display: flex; flex-direction: column; gap: 5px; }
+.card-front-light .contact-item { display: flex; align-items: center; gap: 7px; }
+.card-front-light .contact-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.card-front-light .contact-text { font-size: 0.66rem; color: var(--teak); }
+.card-front-light .contact-text.hl { color: var(--mahogany); font-weight: 700; }
+
+/* ══ VARIANT B — Cream (Light) Back ══ */
+.card-back-light {
+  background: var(--cream);
+}
+.card-back-light .top-bar { height: 6px; background: linear-gradient(to right, var(--mahogany), var(--gold)); }
+.card-back-light .inner {
+  padding: 18px 28px;
+  height: calc(100% - 6px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: 10px;
+}
+.card-back-light .mono {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--mahogany);
+  display: flex; align-items: center; justify-content: center;
+}
+.card-back-light .mono span { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+.card-back-light .back-name { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--mahogany); }
+.card-back-light .back-name span { color: var(--gold); }
+.card-back-light .back-est { font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teak); }
+.card-back-light .back-div { width: 44px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.card-back-light .services-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.card-back-light .s-tag { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teak); background: rgba(74,44,23,0.07); padding: 3px 7px; border-radius: 1px; border: 0.5px solid rgba(74,44,23,0.1); }
+.card-back-light .back-web { font-size: 0.65rem; color: var(--teak); }
+.card-back-light .back-web span { color: var(--mahogany); font-weight: 700; }
+
+/* Print */
+.print-note { color: rgba(255,255,255,0.2); font-size: 0.68rem; text-align: center; letter-spacing: 0.06em; }
+.print-note span { color: var(--gold); opacity: 0.6; }
+
+@media print {
+  body { background: white; padding: 20px; gap: 30px; }
+  .controls, .print-note { display: none; }
+  .card { box-shadow: none; }
+}
+/* ── Download buttons ── */
+.dl-btn {
+  display: inline-flex; align-items: center;
+  padding: 6px 18px; margin-top: 8px;
+  background: transparent;
+  border: 1px solid rgba(201,149,58,0.45); border-radius: 2px;
+  color: rgba(201,149,58,0.8);
+  font-family: var(--sans); font-size: 0.63rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.dl-btn:hover { background: var(--gold); color: var(--walnut); border-color: var(--gold); }
+.dl-pair-btn {
+  display: block; width: 100%; max-width: 340px; margin: 14px auto 0;
+  padding: 9px 20px;
+  background: transparent;
+  border: 1px solid rgba(201,149,58,0.35); border-radius: 2px;
+  color: rgba(201,149,58,0.65);
+  font-family: var(--sans); font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.dl-pair-btn:hover { background: var(--gold); color: var(--walnut); border-color: var(--gold); }
+.dl-wrap { text-align: center; padding: 4px 0; }
+</style>
+</head>
+<body>
+
+<div class="section-header">Business Card Designs · Ustad Hamid Furniture Works</div>
+
+<div class="controls">
+  <button class="ctrl-btn active" onclick="showVariant('both')">Show Both Variants</button>
+  <button class="ctrl-btn" onclick="showVariant('dark')">Variant A — Dark Only</button>
+  <button class="ctrl-btn" onclick="showVariant('light')">Variant B — Light Only</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨 Print / Export PDF</button>
+</div>
+
+<!-- VARIANT A — DARK -->
+<div class="card-pair" id="var-dark">
+  <div class="section-header" style="margin-bottom:0">Variant A · Dark — Recommended for Premium Print</div>
+
+  <div>
+    <div class="card-label">Front</div>
+    <div class="card card-front-dark" id="cfd">
+      <div class="bg-lines"></div>
+      <div class="gold-edge"></div>
+      <div class="gold-edge-r"></div>
+      <div class="inner">
+        <div class="est-row">
+          <div class="est-line"></div>
+          <div class="est-text">Est. 1984 · Lahore, Pakistan</div>
+          <div class="est-line" style="background:linear-gradient(to left, rgba(201,149,58,0.5), transparent)"></div>
+        </div>
+        <div class="name-block">
+          <div class="title-label">Master Craftsman · Carpenter</div>
+          <div class="name">Ustad Hamid<br><span>Furniture Works</span></div>
+          <div class="tagline">Custom Furniture · Interiors · Woodcraft · Lahore</div>
+        </div>
+        <div class="divider"></div>
+        <div class="contact-row">
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div class="contact-text highlight">📞 0323-4702353</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div class="contact-text highlight">💬 WhatsApp: 0300-4830866</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div class="contact-text">📍 Dharampura, Lahore · All Lahore Areas</div>
+          </div>
+        </div>
+      </div>
+    </div>    <div class="dl-wrap"><button class="dl-btn" onclick="dlCard('cfd','dark-front.pdf',85,55)">&#8595; Download Front PDF (85×55mm)</button></div>  </div>
+
+  <div>
+    <div class="card-label">Back</div>
+    <div class="card card-back-dark" id="cbd">
+      <div class="inner">
+        <div class="corner-tl"></div>
+        <div class="corner-tr"></div>
+        <div class="corner-bl"></div>
+        <div class="corner-br"></div>
+        <div class="monogram"><span>UH</span></div>
+        <div class="back-name">Ustad Hamid <span>Furniture Works</span></div>
+        <div class="back-tagline">40 Years of Mastery · Est. 1984 · Lahore</div>
+        <div class="back-line"></div>
+        <div class="services-row">
+          <span class="s-tag">Wardrobes</span>
+          <span class="s-tag">Kitchens</span>
+          <span class="s-tag">Beds</span>
+          <span class="s-tag">TV Walls</span>
+          <span class="s-tag">Offices</span>
+          <span class="s-tag">Flooring</span>
+          <span class="s-tag">Polish</span>
+          <span class="s-tag">Renovation</span>
+        </div>
+        <div class="back-web">ustadhamidfurniture.com · <span>Build from Any Photo</span></div>
+      </div>
+    </div>
+    <div class="dl-wrap"><button class="dl-btn" onclick="dlCard('cbd','dark-back.pdf',85,55)">&#8595; Download Back PDF (85×55mm)</button></div>
+  </div>
+  <div class="dl-wrap"><button class="dl-pair-btn" onclick="dlVariant('var-dark','business-card-variant-a.pdf')">&#8595; Download Full Variant A — Front + Back (A5 PDF)</button></div>
+</div>
+
+<!-- VARIANT B — LIGHT -->
+<div class="card-pair" id="var-light">
+  <div class="section-header" style="margin-bottom:0">Variant B · Light — Classic & Elegant</div>
+
+  <div>
+    <div class="card-label">Front</div>
+    <div class="card card-front-light" id="cfl">
+      <div class="left-accent"></div>
+      <div class="inner">
+        <div class="est-row">
+          <div class="est-text">Est. 1984</div>
+          <div class="est-line"></div>
+          <div class="est-text">Lahore, Pakistan</div>
+        </div>
+        <div class="name-block">
+          <div class="title-label">Master Craftsman · Carpenter</div>
+          <div class="name">Ustad Hamid<br><span>Furniture Works</span></div>
+          <div class="tagline">Custom Furniture · Interiors · All Woodwork · Lahore</div>
+        </div>
+        <div class="divider"></div>
+        <div class="contact-row">
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div class="contact-text hl">📞 0323-4702353</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div class="contact-text hl">💬 WhatsApp: 0300-4830866</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div class="contact-text">📍 Dharampura, Lahore · Serving All Lahore</div>
+          </div>
+        </div>
+      </div>
+    </div>    <div class="dl-wrap"><button class="dl-btn" onclick="dlCard('cfl','light-front.pdf',85,55)">&#8595; Download Front PDF (85×55mm)</button></div>  </div>
+
+  <div>
+    <div class="card-label">Back</div>
+    <div class="card card-back-light" id="cbl">
+      <div class="top-bar"></div>
+      <div class="inner">
+        <div class="mono"><span>UH</span></div>
+        <div class="back-name">Ustad Hamid <span>Furniture Works</span></div>
+        <div class="back-est">Est. 1984 · Master Craftsman · Lahore</div>
+        <div class="back-div"></div>
+        <div class="services-row">
+          <span class="s-tag">Wardrobes</span>
+          <span class="s-tag">Kitchens</span>
+          <span class="s-tag">Beds</span>
+          <span class="s-tag">TV Walls</span>
+          <span class="s-tag">Offices</span>
+          <span class="s-tag">Flooring</span>
+          <span class="s-tag">Polish</span>
+          <span class="s-tag">Renovation</span>
+          <span class="s-tag">Build from Photo</span>
+        </div>
+        <div class="back-web">ustadhamidfurniture.com · <span>WhatsApp: 0300-4830866</span></div>
+      </div>
+    </div>
+    <div class="dl-wrap"><button class="dl-btn" onclick="dlCard('cbl','light-back.pdf',85,55)">&#8595; Download Back PDF (85×55mm)</button></div>
+  </div>
+  <div class="dl-wrap"><button class="dl-pair-btn" onclick="dlVariant('var-light','business-card-variant-b.pdf')">&#8595; Download Full Variant B — Front + Back (A5 PDF)</button></div>
+</div>
+
+<div class="print-note">Standard business card size · 85mm × 55mm · <span>Ready for print shop</span></div>
+
+<script>
+function showVariant(v) {
+  document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('var-dark').style.display = (v === 'light') ? 'none' : 'flex';
+  document.getElementById('var-light').style.display = (v === 'dark') ? 'none' : 'flex';
+}
+
+var FONT_URL = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap';
+
+function dlCard(id, filename, wmm, hmm) {
+  var el = document.getElementById(id);
+  var css = document.querySelector('style').textContent;
+  // scale: card is rendered 340×220px; fit into wmm×hmm
+  var scale = Math.min(wmm * 3.7795 / 340, hmm * 3.7795 / 220).toFixed(4);
+  var pw = window.open('', '_blank');
+  if (!pw) { alert('Please allow popups for this page, then click again.'); return; }
+  pw.document.write(
+    '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+    + '<link href="' + FONT_URL + '" rel="stylesheet">'
+    + '<style>' + css
+    + '@page{size:' + wmm + 'mm ' + hmm + 'mm;margin:0}'
+    + 'html,body{width:' + wmm + 'mm;height:' + hmm + 'mm;margin:0;padding:0;overflow:hidden;'
+    + 'display:flex;align-items:center;justify-content:center;}'
+    + '.card{transform:scale(' + scale + ')!important;transform-origin:center center!important;'
+    + 'box-shadow:none!important;transition:none!important;cursor:default;}'
+    + '</style></head><body>' + el.outerHTML + '</body></html>'
+  );
+  pw.document.close();
+  setTimeout(function () { pw.focus(); pw.print(); }, 2000);
+}
+
+function dlVariant(id, filename) {
+  var el = document.getElementById(id);
+  var css = document.querySelector('style').textContent;
+  var clone = el.cloneNode(true);
+  clone.querySelectorAll('.dl-btn,.dl-pair-btn,.dl-wrap,.card-label,.section-header').forEach(function (b) { b.style.display = 'none'; });
+  var pw = window.open('', '_blank');
+  if (!pw) { alert('Please allow popups for this page, then click again.'); return; }
+  pw.document.write(
+    '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+    + '<link href="' + FONT_URL + '" rel="stylesheet">'
+    + '<style>' + css
+    + '@page{size:148mm 210mm;margin:8mm}'
+    + 'html,body{margin:0;background:#2A2A2A;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:0;}'
+    + '.card-pair{flex-direction:column!important;align-items:center;gap:16px;}'
+    + '.card{box-shadow:none!important;transition:none!important;transform:scale(0.84)!important;transform-origin:top center!important;cursor:default;}'
+    + '</style></head><body>' + clone.outerHTML + '</body></html>'
+  );
+  pw.document.close();
+  setTimeout(function () { pw.focus(); pw.print(); }, 2000);
+}
+</script>
+</body>
+</html>

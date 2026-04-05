@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ustad Hamid — Complete Brand Assets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --walnut:   #1E120A;
+  --mahogany: #4A2C17;
+  --teak:     #8B5E3C;
+  --gold:     #C9953A;
+  --gold-lt:  #E8B86D;
+  --gold-dk:  #9B6E22;
+  --cream:    #F2E8D5;
+  --ivory:    #FAF7F0;
+  --serif:    'Playfair Display', Georgia, serif;
+  --sans:     'Lato', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:#1A1A1A;color:#fff;min-height:100vh}
+
+/* ── Layout ── */
+.page-wrap{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+.section{margin-bottom:72px}
+.section-eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;opacity:.8}
+.section-title{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.2}
+.section-sub{font-size:13px;color:rgba(242,232,213,.45);line-height:1.6;margin-bottom:28px;max-width:560px}
+.divider{border:none;border-top:1px solid rgba(201,149,58,.12);margin:60px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* ── Asset card wrapper ── */
+.asset-card{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.asset-card .preview{display:flex;align-items:center;justify-content:center;padding:32px 24px;min-height:160px;position:relative}
+.asset-card .label{padding:10px 14px;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:rgba(242,232,213,.4);letter-spacing:.06em}
+.asset-card .label strong{color:rgba(242,232,213,.75);font-weight:500}
+
+/* ══════════════════════════════════════
+   LOGOS
+══════════════════════════════════════ */
+
+/* Logo 1 — Primary Stacked */
+.logo-primary{background:#FAF7F0}
+.logo-primary .inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px}
+.lp-est{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#8B5E3C;font-family:var(--sans);font-weight:700;margin-bottom:8px}
+.lp-rule{width:60px;height:1px;background:linear-gradient(90deg,transparent,#C9953A,transparent);margin:0 auto 8px}
+.lp-name{font-family:var(--serif);font-size:22px;font-weight:700;color:#1E120A;line-height:1.1;margin-bottom:3px}
+.lp-name span{color:#C9953A}
+.lp-tag{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#8B5E3C;font-family:var(--sans);font-weight:700}
+
+/* Logo 2 — Horizontal */
+.logo-horizontal{background:#FAF7F0}
+.lh-inner{display:flex;align-items:center;gap:16px}
+.lh-monogram{width:52px;height:52px;border-radius:50%;background:#1E120A;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid #C9953A}
+.lh-monogram span{font-family:var(--serif);font-size:18px;font-weight:700;color:#C9953A}
+.lh-text .name{font-family:var(--serif);font-size:16px;font-weight:700;color:#1E120A;line-height:1.1}
+.lh-text .name span{color:#C9953A}
+.lh-text .tag{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8B5E3C;font-weight:700;margin-top:3px}
+
+/* Logo 3 — Dark Primary */
+.logo-dark-primary{background:#1E120A}
+.logo-dark-primary .lp-name{color:#F2E8D5}
+.logo-dark-primary .lp-est{color:rgba(201,149,58,.6)}
+.logo-dark-primary .lp-tag{color:rgba(242,232,213,.4)}
+.logo-dark-primary .lp-rule{background:linear-gradient(90deg,transparent,#C9953A,transparent)}
+
+/* Logo 4 — Monogram Badge */
+.logo-badge{background:#1E120A}
+.badge-circle{width:100px;height:100px;border-radius:50%;background:#4A2C17;border:2px solid #C9953A;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.badge-circle .mono{font-family:var(--serif);font-size:28px;font-weight:700;color:#C9953A;line-height:1}
+.badge-circle .mono-sub{font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,149,58,.6);font-weight:700;margin-top:2px}
+.badge-ring{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(201,149,58,.3)}
+
+/* Logo 5 — Stamp / Craftsman Mark */
+.logo-stamp{background:#FAF7F0}
+.stamp{width:130px;height:130px;border-radius:4px;border:3px solid #1E120A;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:10px}
+.stamp::before{content:'';position:absolute;inset:5px;border:1.5px solid #1E120A;border-radius:2px}
+.stamp-top{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#1E120A;font-weight:700;font-family:var(--sans)}
+.stamp-main{font-family:var(--serif);font-size:24px;font-weight:700;color:#1E120A;line-height:1;margin:4px 0 2px}
+.stamp-main span{color:#C9953A}
+.stamp-line{width:80%;height:1.5px;background:#1E120A;margin:4px auto}
+.stamp-sub{font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:#1E120A;font-weight:700;text-align:center}
+.stamp-bottom{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#8B5E3C;font-weight:700;font-family:var(--sans);margin-top:3px}
+
+/* Logo 6 — Wood Burn Mark */
+.logo-burn{background:#D4A96A}
+.burn-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px}
+.burn-name{font-family:var(--serif);font-size:18px;font-weight:700;color:#2A1106;line-height:1.1}
+.burn-rule{width:50px;height:1.5px;background:#2A1106;opacity:.5;margin:5px auto}
+.burn-tag{font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:#4A2010;font-weight:700}
+.burn-est{font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(42,17,6,.5);font-weight:700;margin-top:3px}
+
+/* ══════════════════════════════════════
+   CRAFTSMAN MARK
+══════════════════════════════════════ */
+.craft-mark-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.cm-card{border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.cm-preview{display:flex;align-items:center;justify-content:center;padding:28px 16px;min-height:140px}
+.cm-label{padding:8px 12px;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.06);font-size:10px;color:rgba(242,232,213,.4);letter-spacing:.06em;text-align:center}
+
+/* rectangular label */
+.mark-rect{background:#F5EDD8;padding:8px 14px;border:2px solid #1E120A;border-radius:2px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:100px}
+.mark-rect .r1{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#1E120A;font-weight:700}
+.mark-rect .r2{font-family:var(--serif);font-size:14px;font-weight:700;color:#1E120A;line-height:1}
+.mark-rect .r2 span{color:#C9953A}
+.mark-rect .r3{width:100%;height:1px;background:#1E120A;opacity:.4}
+.mark-rect .r4{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#8B5E3C;font-weight:700}
+
+/* oval mark */
+.mark-oval{background:#1E120A;padding:10px 20px;border-radius:50px;display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid #C9953A}
+.mark-oval .o1{font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,149,58,.6);font-weight:700}
+.mark-oval .o2{font-family:var(--serif);font-size:13px;font-weight:700;color:#C9953A;line-height:1}
+.mark-oval .o3{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,232,213,.3);font-weight:700}
+
+/* diamond stamp */
+.mark-diamond{display:flex;align-items:center;justify-content:center}
+.diamond{width:90px;height:90px;background:#4A2C17;transform:rotate(45deg);border:2px solid #C9953A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.diamond-inner{transform:rotate(-45deg);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.diamond-inner .d1{font-family:var(--serif);font-size:16px;font-weight:700;color:#C9953A;line-height:1}
+.diamond-inner .d2{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,232,213,.5);font-weight:700}
+
+/* QR sticker mark */
+.mark-qr{background:#FAF7F0;padding:10px 12px;border-radius:4px;border:1px solid #1E120A;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:90px}
+.qr-placeholder{width:50px;height:50px;background:#1E120A;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.qr-placeholder span{font-size:7px;color:rgba(242,232,213,.4);text-align:center;line-height:1.3;padding:4px}
+.mark-qr .q1{font-family:var(--serif);font-size:10px;font-weight:700;color:#1E120A}
+.mark-qr .q2{font-size:7px;color:#8B5E3C;letter-spacing:.1em;text-align:center}
+
+/* ══════════════════════════════════════
+   UNIFORMS
+══════════════════════════════════════ */
+.uniform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.uniform-card{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.uniform-preview{min-height:280px;display:flex;align-items:center;justify-content:center;position:relative;padding:24px}
+.uniform-label{padding:12px 14px;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.06)}
+.uniform-label strong{display:block;color:rgba(242,232,213,.8);font-size:12px;margin-bottom:2px}
+.uniform-label span{color:rgba(242,232,213,.4);font-size:11px}
+
+/* T-Shirt SVG */
+/* Polo SVG */
+/* Apron SVG */
+/* Cap SVG */
+/* Jacket SVG */
+
+/* ══════════════════════════════════════
+   MERCH
+══════════════════════════════════════ */
+.merch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* ══════════════════════════════════════
+   VEHICLE / VAN
+══════════════════════════════════════ */
+
+/* ══════════════════════════════════════
+   STATIONERY
+══════════════════════════════════════ */
+.stationery-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* page header */
+.page-header{padding:40px 0 32px;border-bottom:1px solid rgba(201,149,58,.12);margin-bottom:48px}
+.page-header h1{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--cream);margin-bottom:4px}
+.page-header h1 span{color:var(--gold)}
+.page-header p{font-size:13px;color:rgba(242,232,213,.4);letter-spacing:.06em}
+
+/* nav pills */
+.nav-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:48px}
+.pill{padding:7px 16px;border-radius:20px;border:1px solid rgba(201,149,58,.25);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(201,149,58,.6);background:transparent;cursor:pointer;text-decoration:none;transition:all .2s}
+.pill:hover,.pill.active{background:var(--gold);color:var(--walnut);border-color:var(--gold)}
+
+/* ── Download buttons ── */
+.dl-btn{display:inline-block;margin-top:8px;padding:5px 14px;background:transparent;border:1px solid rgba(201,149,58,.4);border-radius:2px;color:rgba(201,149,58,.75);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.dl-btn:hover{background:var(--gold);color:var(--walnut);border-color:var(--gold)}
+
+@media(max-width:760px){
+  .grid-3,.grid-4,.craft-mark-grid,.uniform-grid,.merch-grid{grid-template-columns:1fr 1fr}
+  .stationery-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .grid-2,.grid-3,.grid-4,.craft-mark-grid{grid-template-columns:1fr}
+  .uniform-grid,.merch-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="page-header">
+  <h1>Ustad Hamid <span>Furniture Works</span></h1>
+  <p>Complete Brand Assets · Est. 1984 · Lahore, Pakistan</p>
+</div>
+
+<div class="nav-pills">
+  <a href="#logos" class="pill active">Logos</a>
+  <a href="#marks" class="pill">Craftsman's Mark</a>
+  <a href="#uniforms" class="pill">Uniforms</a>
+  <a href="#merch" class="pill">Merch</a>
+  <a href="#vehicle" class="pill">Vehicle Wrap</a>
+  <a href="#stationery" class="pill">Stationery</a>
+  <a href="#signage" class="pill">Signage</a>
+</div>
+
+<!-- ══════════════ SECTION 1 — LOGOS ══════════════ -->
+<div class="section" id="logos">
+  <div class="section-eyebrow">01 — Logo System</div>
+  <div class="section-title">Logo Variations</div>
+  <div class="section-sub">Six versions for every use case — digital, print, embroidery, embossing, stamps, and dark/light backgrounds.</div>
+
+  <div class="grid-3">
+
+    <!-- Logo 1: Primary Stacked Light -->
+    <div class="asset-card">
+      <div class="preview logo-primary">
+        <div class="logo-primary inner">
+          <div class="lp-est">Est. 1984 · Lahore</div>
+          <div class="lp-rule"></div>
+          <div class="lp-name">Ustad Hamid<br><span>Furniture Works</span></div>
+          <div class="lp-rule" style="margin-top:8px"></div>
+          <div class="lp-tag">Master Carpenter · Lahore, Pakistan</div>
+        </div>
+      </div>
+      <div class="label"><strong>Primary — Light Version</strong> · Website header, letterhead, light backgrounds, print</div>
+    </div>
+
+    <!-- Logo 2: Primary Stacked Dark -->
+    <div class="asset-card">
+      <div class="preview logo-dark-primary" style="background:#1E120A">
+        <div class="logo-primary inner logo-dark-primary">
+          <div class="lp-est">Est. 1984 · Lahore</div>
+          <div class="lp-rule"></div>
+          <div class="lp-name" style="color:#F2E8D5">Ustad Hamid<br><span>Furniture Works</span></div>
+          <div class="lp-rule" style="margin-top:8px"></div>
+          <div class="lp-tag">Master Carpenter · Lahore, Pakistan</div>
+        </div>
+      </div>
+      <div class="label"><strong>Primary — Dark Version</strong> · Social media covers, dark backgrounds, vehicle wrap</div>
+    </div>
+
+    <!-- Logo 3: Horizontal -->
+    <div class="asset-card">
+      <div class="preview" style="background:#FAF7F0">
+        <div class="lh-inner">
+          <div class="lh-monogram"><span>UH</span></div>
+          <div class="lh-text">
+            <div class="name" style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#1E120A;line-height:1.1">Ustad Hamid<br><span style="color:#C9953A">Furniture Works</span></div>
+            <div style="font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#8B5E3C;font-weight:700;margin-top:4px">Est. 1984 · Master Carpenter · Lahore</div>
+          </div>
+        </div>
+      </div>
+      <div class="label"><strong>Horizontal Version</strong> · Business card front, email signatures, invoice headers</div>
+    </div>
+
+    <!-- Logo 4: Monogram Badge -->
+    <div class="asset-card">
+      <div class="preview" style="background:#1E120A">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center">
+          <div style="width:110px;height:110px;border-radius:50%;background:#4A2C17;border:2px solid #C9953A;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
+            <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#C9953A;line-height:1">UH</div>
+            <div style="font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,149,58,.55);font-weight:700;margin-top:3px">Est. 1984</div>
+          </div>
+          <div style="position:absolute;width:130px;height:130px;border-radius:50%;border:1px dashed rgba(201,149,58,.25)"></div>
+        </div>
+      </div>
+      <div class="label"><strong>Monogram Badge</strong> · Profile photos, app icons, embossing on furniture, wax seals</div>
+    </div>
+
+    <!-- Logo 5: Square Stamp -->
+    <div class="asset-card">
+      <div class="preview" style="background:#FAF7F0">
+        <div class="stamp">
+          <div class="stamp-top">Crafted By</div>
+          <div style="font-family:'Playfair Display',serif;font-size:11px;letter-spacing:.1em;color:#1E120A;font-weight:700;text-align:center;margin-top:2px">Ustad Hamid</div>
+          <div class="stamp-line"></div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#C9953A;text-align:center;line-height:1.1">Furniture<br>Works</div>
+          <div class="stamp-line"></div>
+          <div class="stamp-bottom">Lahore · Est. 1984</div>
+        </div>
+      </div>
+      <div class="label"><strong>Stamp / Seal Version</strong> · Rubber stamp for documents, wax seal on packaging, embossing</div>
+    </div>
+
+    <!-- Logo 6: Wood Burn Mark -->
+    <div class="asset-card">
+      <div class="preview" style="background:#8B5E3C">
+        <div style="background:#C9953A;border-radius:3px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid rgba(42,17,6,.4)">
+          <div style="font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(42,17,6,.6);font-weight:700">Crafted By</div>
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#2A1106;line-height:1.1;text-align:center">Ustad Hamid<br><span style="font-size:13px">Furniture Works</span></div>
+          <div style="width:70%;height:1.5px;background:rgba(42,17,6,.35)"></div>
+          <div style="font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(42,17,6,.5);font-weight:700">Lahore · Est. 1984</div>
+        </div>
+      </div>
+      <div class="label"><strong>Wood Burn / Brand Mark</strong> · Branded directly onto wood furniture using a branding iron or laser</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ SECTION 2 — CRAFTSMAN'S MARK ══════════════ -->
+<div class="section" id="marks">
+  <div class="section-eyebrow">02 — Craftsman's Mark</div>
+  <div class="section-title">Marks, Labels & Stamps</div>
+  <div class="section-sub">Every piece Ustad Hamid builds gets marked. These go on the inside of a wardrobe door, under a table, on the back of a frame — his signature on every job.</div>
+
+  <div class="craft-mark-grid">
+
+    <!-- Rectangular furniture label -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#2A2A2A">
+        <div class="mark-rect">
+          <div class="r1">Crafted By</div>
+          <div class="r2">Ustad <span>Hamid</span></div>
+          <div class="r3"></div>
+          <div class="r4">Furniture Works · Lahore</div>
+          <div style="font-size:6.5px;letter-spacing:.12em;text-transform:uppercase;color:#C9953A;font-weight:700;margin-top:2px">Est. 1984 · 0300-4830866</div>
+        </div>
+      </div>
+      <div class="cm-label">Rectangular Label<br>Stick inside wardrobe / cabinet door</div>
+    </div>
+
+    <!-- Oval brass plate -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#2A2A2A">
+        <div style="background:linear-gradient(135deg,#D4A040,#F5C860,#C9953A);padding:12px 22px;border-radius:60px;display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid #9B6E22;box-shadow:0 2px 8px rgba(0,0,0,.4)">
+          <div style="font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:rgba(30,18,10,.55);font-weight:700">Crafted By</div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#1E120A;line-height:1">Ustad Hamid</div>
+          <div style="width:50%;height:1px;background:rgba(30,18,10,.3)"></div>
+          <div style="font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:rgba(30,18,10,.5);font-weight:700">Lahore · Est. 1984</div>
+        </div>
+      </div>
+      <div class="cm-label">Brass Oval Plate<br>Screw-on to high-end furniture pieces</div>
+    </div>
+
+    <!-- Diamond stamp -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#2A2A2A">
+        <div style="width:90px;height:90px;background:#4A2C17;transform:rotate(45deg);border:2px solid #C9953A;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <div style="transform:rotate(-45deg);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#C9953A;line-height:1">UH</div>
+            <div style="font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,232,213,.45);font-weight:700">1984</div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-label">Diamond Wax Seal<br>On packaging, wrapping, gift-wrapped deliveries</div>
+    </div>
+
+    <!-- Rubber stamp -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#FAF7F0">
+        <div style="border:2.5px solid #1E120A;border-radius:3px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.7">
+          <div style="font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#1E120A;font-weight:700">Crafted By</div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#1E120A;line-height:1">Ustad Hamid</div>
+          <div style="width:80%;height:1.5px;background:#1E120A"></div>
+          <div style="font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#1E120A;font-weight:700;text-align:center">Furniture Works · Lahore</div>
+          <div style="font-size:6.5px;letter-spacing:.1em;color:#8B5E3C;font-weight:700">Est. 1984</div>
+        </div>
+        <div style="position:absolute;bottom:14px;right:14px;font-size:9px;color:#8B5E3C;font-weight:700;letter-spacing:.06em">Ink Stamp</div>
+      </div>
+      <div class="cm-label">Rubber Ink Stamp<br>On invoice backs, packaging, delivery notes</div>
+    </div>
+
+    <!-- Hang tag -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#2A2A2A">
+        <div style="position:relative">
+          <div style="width:70px;height:4px;background:rgba(242,232,213,.15);border-radius:2px;margin:0 auto 0"></div>
+          <div style="width:1px;height:16px;background:rgba(242,232,213,.2);margin:0 auto"></div>
+          <div style="background:#FAF7F0;border-radius:4px 4px 4px 4px;padding:12px 14px;width:110px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:1px solid rgba(74,44,23,.2)">
+            <div style="width:36px;height:36px;border-radius:50%;background:#1E120A;display:flex;align-items:center;justify-content:center;border:1px solid #C9953A">
+              <span style="font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:#C9953A">UH</span>
+            </div>
+            <div style="font-family:'Playfair Display',serif;font-size:11px;font-weight:700;color:#1E120A;line-height:1.2">Ustad Hamid<br><span style="color:#C9953A">Furniture Works</span></div>
+            <div style="width:60%;height:1px;background:rgba(74,44,23,.2)"></div>
+            <div style="font-size:6.5px;letter-spacing:.14em;text-transform:uppercase;color:#8B5E3C;font-weight:700">Lahore · Est. 1984</div>
+            <div style="font-size:7px;color:#8B5E3C;margin-top:1px">WA: 0300-4830866</div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-label">Hang Tag<br>Tied to each delivered furniture piece</div>
+    </div>
+
+    <!-- Holographic sticker -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#2A2A2A">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#4A2C17,#1E120A);border:2px solid #C9953A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 20px rgba(201,149,58,.2)">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#C9953A">UH</div>
+          <div style="width:40px;height:1px;background:rgba(201,149,58,.4)"></div>
+          <div style="font-size:6px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,232,213,.4);font-weight:700">1984</div>
+        </div>
+      </div>
+      <div class="cm-label">Round Sticker / Label<br>On drawer bottoms, back panels, mirror backs</div>
+    </div>
+
+    <!-- QR label -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#2A2A2A">
+        <div style="background:#FAF7F0;border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:5px;width:100px">
+          <div style="width:52px;height:52px;background:#1E120A;border-radius:3px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:6px">
+            <div style="grid-column:1/4;grid-row:1/4;background:#FAF7F0"></div>
+            <div style="grid-column:2/3;grid-row:2/3;background:#1E120A"></div>
+            <div style="grid-column:5/8;grid-row:1/4;background:#FAF7F0"></div>
+            <div style="grid-column:6/7;grid-row:2/3;background:#1E120A"></div>
+            <div style="grid-column:1/4;grid-row:5/8;background:#FAF7F0"></div>
+            <div style="grid-column:2/3;grid-row:6/7;background:#1E120A"></div>
+            <div style="grid-column:5/6;grid-row:5/6;background:#FAF7F0"></div>
+            <div style="grid-column:6/7;grid-row:4/5;background:#FAF7F0"></div>
+            <div style="grid-column:7/8;grid-row:5/6;background:#FAF7F0"></div>
+          </div>
+          <div style="font-family:'Playfair Display',serif;font-size:9px;font-weight:700;color:#1E120A;text-align:center">Ustad Hamid<br><span style="color:#C9953A">Furniture</span></div>
+          <div style="font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:#8B5E3C;font-weight:700;text-align:center">WhatsApp to Reorder</div>
+        </div>
+      </div>
+      <div class="cm-label">QR Code Label<br>Link to WhatsApp for repeat orders & referrals</div>
+    </div>
+
+    <!-- Wood burn brand iron mark -->
+    <div class="cm-card">
+      <div class="cm-preview" style="background:#8B5E3C">
+        <div style="background:rgba(42,17,6,.85);padding:14px 18px;border-radius:3px;display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid rgba(201,149,58,.3)">
+          <div style="font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,149,58,.5);font-weight:700">Handcrafted By</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(201,149,58,.85);line-height:1">Ustad Hamid</div>
+          <div style="width:60%;height:1px;background:rgba(201,149,58,.3)"></div>
+          <div style="font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,149,58,.4);font-weight:700">Lahore · Est. 1984</div>
+        </div>
+      </div>
+      <div class="cm-label">Wood Burn / Brand Iron<br>Hot-branded directly into wood on premium pieces</div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:20px;padding:16px 18px;background:rgba(201,149,58,.07);border:1px solid rgba(201,149,58,.15);border-radius:8px">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">How to use these marks</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.55"><span style="color:rgba(201,149,58,.7);font-weight:700">Wardrobes & Cabinets:</span> Stick the rectangular label on the inside top panel of every wardrobe</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.55"><span style="color:rgba(201,149,58,.7);font-weight:700">Premium pieces:</span> Screw the brass oval plate on the back or inside panel</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.55"><span style="color:rgba(201,149,58,.7);font-weight:700">Tables & chairs:</span> Brand iron mark burned underneath — permanent signature</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.55"><span style="color:rgba(201,149,58,.7);font-weight:700">Every delivery:</span> Hang tag tied to the piece + ink stamp on delivery receipt</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ SECTION 3 — UNIFORMS ══════════════ -->
+<div class="section" id="uniforms">
+  <div class="section-eyebrow">03 — Uniform & Workwear</div>
+  <div class="section-title">Team Uniform Design</div>
+  <div class="section-sub">Every piece Ustad Hamid and his team wears on a job site is a brand advertisement. Consistent uniform = professional impression = more referrals.</div>
+
+  <div class="uniform-grid">
+
+    <!-- Work T-Shirt -->
+    <div class="uniform-card">
+      <div class="uniform-preview" style="background:#2A1A0E">
+        <svg width="160" height="200" viewBox="0 0 160 200">
+          <!-- T-shirt shape -->
+          <path d="M40 35 L10 60 L30 75 L30 180 L130 180 L130 75 L150 60 L120 35 L100 50 Q80 60 60 50 Z" fill="#1E120A" stroke="#4A2C17" stroke-width="1.5"/>
+          <!-- Collar -->
+          <path d="M60 50 Q80 65 100 50" fill="none" stroke="#4A2C17" stroke-width="1.5"/>
+          <!-- Left chest logo -->
+          <rect x="52" y="75" width="28" height="20" rx="2" fill="#4A2C17" stroke="#C9953A" stroke-width="0.8"/>
+          <text x="66" y="83" font-family="serif" font-size="6" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="66" y="90" font-family="sans-serif" font-size="4" fill="rgba(242,232,213,0.5)" text-anchor="middle">Est.1984</text>
+          <!-- Back logo placeholder indication -->
+          <text x="80" y="130" font-family="sans-serif" font-size="7" fill="rgba(201,149,58,0.25)" text-anchor="middle">BACK PRINT</text>
+          <text x="80" y="140" font-family="sans-serif" font-size="5" fill="rgba(201,149,58,0.15)" text-anchor="middle">Ustad Hamid Furniture Works</text>
+        </svg>
+        <div style="position:absolute;top:14px;right:14px;font-size:10px;color:rgba(201,149,58,.5);font-weight:700">Dark Walnut</div>
+      </div>
+      <div class="uniform-label">
+        <strong>Work T-Shirt</strong>
+        <span>Dark Walnut (#1E120A) · Left chest: UH monogram badge · Back: full logo + tagline · 100% cotton, comfortable for site work</span>
+      </div>
+    </div>
+
+    <!-- Polo Shirt -->
+    <div class="uniform-card">
+      <div class="uniform-preview" style="background:#2A1A0E">
+        <svg width="160" height="200" viewBox="0 0 160 200">
+          <!-- Polo shape -->
+          <path d="M40 35 L10 60 L30 75 L30 180 L130 180 L130 75 L150 60 L120 35 L105 48 L100 52 Q80 62 60 52 L55 48 Z" fill="#4A2C17" stroke="#6B3D20" stroke-width="1.5"/>
+          <!-- Collar tabs -->
+          <path d="M65 42 L80 58 L95 42" fill="none" stroke="#C9953A" stroke-width="1.5"/>
+          <path d="M80 45 L80 72" stroke="#C9953A" stroke-width="1" stroke-dasharray="2,2"/>
+          <!-- Gold trim on collar -->
+          <path d="M65 42 L80 58 L95 42" fill="none" stroke="rgba(201,149,58,0.6)" stroke-width="2.5"/>
+          <!-- Gold sleeve trim -->
+          <line x1="30" y1="76" x2="10" y2="61" stroke="#C9953A" stroke-width="2"/>
+          <line x1="130" y1="76" x2="150" y2="61" stroke="#C9953A" stroke-width="2"/>
+          <!-- Left chest embroidery -->
+          <circle cx="65" cy="90" r="12" fill="#1E120A" stroke="#C9953A" stroke-width="1"/>
+          <text x="65" y="87" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="65" y="95" font-family="sans-serif" font-size="4" fill="rgba(201,149,58,0.5)" text-anchor="middle">1984</text>
+        </svg>
+        <div style="position:absolute;top:14px;right:14px;font-size:10px;color:rgba(201,149,58,.5);font-weight:700">Mahogany</div>
+      </div>
+      <div class="uniform-label">
+        <strong>Polo Shirt — Client Meetings</strong>
+        <span>Mahogany (#4A2C17) · Gold collar trim · Left chest: embroidered UH circle badge · For client site visits and estimates</span>
+      </div>
+    </div>
+
+    <!-- Work Apron -->
+    <div class="uniform-card">
+      <div class="uniform-preview" style="background:#2A1A0E">
+        <svg width="160" height="220" viewBox="0 0 160 220">
+          <!-- Apron shape -->
+          <path d="M45 20 L50 20 Q80 18 110 20 L115 20 L118 35 L115 40 L45 40 L42 35 Z" fill="#6B3D20" stroke="#8B5E3C" stroke-width="1"/>
+          <!-- Neck strap -->
+          <path d="M52 20 Q80 10 108 20" fill="none" stroke="#C9953A" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- Body -->
+          <path d="M35 42 L40 40 L120 40 L125 42 L128 180 Q80 188 32 180 Z" fill="#4A2C17" stroke="#6B3D20" stroke-width="1.5"/>
+          <!-- Side ties -->
+          <path d="M35 80 L5 90" stroke="#C9953A" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <path d="M125 80 L155 90" stroke="#C9953A" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <!-- Pocket -->
+          <rect x="45" y="120" width="70" height="40" rx="2" fill="#3A2010" stroke="#6B3D20" stroke-width="1"/>
+          <line x1="80" y1="120" x2="80" y2="160" stroke="#6B3D20" stroke-width="0.8"/>
+          <!-- Chest logo -->
+          <rect x="57" y="58" width="46" height="32" rx="3" fill="#1E120A" stroke="#C9953A" stroke-width="0.8"/>
+          <text x="80" y="70" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <line x1="63" y1="74" x2="97" y2="74" stroke="rgba(201,149,58,0.4)" stroke-width="0.8"/>
+          <text x="80" y="82" font-family="sans-serif" font-size="5" fill="rgba(242,232,213,0.4)" text-anchor="middle">Furniture Works</text>
+        </svg>
+      </div>
+      <div class="uniform-label">
+        <strong>Work Apron</strong>
+        <span>Mahogany canvas · Gold embroidered logo on chest · 2 front pockets + 1 split pocket · Adjustable neck + waist ties in antique gold</span>
+      </div>
+    </div>
+
+    <!-- Cap -->
+    <div class="uniform-card">
+      <div class="uniform-preview" style="background:#2A1A0E">
+        <svg width="180" height="140" viewBox="0 0 180 140">
+          <!-- Cap body -->
+          <path d="M20 80 Q90 20 160 80 L155 100 Q90 110 25 100 Z" fill="#1E120A" stroke="#4A2C17" stroke-width="1.5"/>
+          <!-- Brim -->
+          <path d="M20 82 Q90 95 160 82 L165 92 Q90 108 15 92 Z" fill="#4A2C17" stroke="#6B3D20" stroke-width="1"/>
+          <!-- Seam lines -->
+          <path d="M90 22 L90 100" stroke="#4A2C17" stroke-width="0.8" stroke-dasharray="2,3"/>
+          <path d="M55 28 Q48 60 50 100" stroke="#4A2C17" stroke-width="0.8" stroke-dasharray="2,3"/>
+          <path d="M125 28 Q132 60 130 100" stroke="#4A2C17" stroke-width="0.8" stroke-dasharray="2,3"/>
+          <!-- Button top -->
+          <circle cx="90" cy="24" r="4" fill="#C9953A"/>
+          <!-- Front embroidery -->
+          <circle cx="90" cy="65" r="16" fill="#4A2C17" stroke="#C9953A" stroke-width="1.2"/>
+          <text x="90" y="62" font-family="serif" font-size="9" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="90" y="72" font-family="sans-serif" font-size="5" fill="rgba(201,149,58,0.5)" text-anchor="middle">1984</text>
+          <!-- Gold brim edge -->
+          <path d="M15 93 Q90 109 165 93" fill="none" stroke="rgba(201,149,58,0.4)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="uniform-label">
+        <strong>Work Cap</strong>
+        <span>Deep Walnut with gold button · Front: UH embroidered circle patch · Side: small "Est. 1984" · Structured 6-panel with adjustable strap</span>
+      </div>
+    </div>
+
+    <!-- Safety Vest / Hi-Vis -->
+    <div class="uniform-card">
+      <div class="uniform-preview" style="background:#2A1A0E">
+        <svg width="160" height="200" viewBox="0 0 160 200">
+          <!-- Vest body -->
+          <path d="M35 40 L10 62 L28 72 L28 170 L132 170 L132 72 L150 62 L125 40 L105 52 Q80 62 55 52 Z" fill="#C9953A" stroke="#9B6E22" stroke-width="1.5"/>
+          <!-- Collar -->
+          <path d="M55 52 Q80 66 105 52" fill="none" stroke="#9B6E22" stroke-width="1.5"/>
+          <!-- Dark panel sides -->
+          <rect x="28" y="72" width="22" height="98" fill="#1E120A" opacity="0.7"/>
+          <rect x="110" y="72" width="22" height="98" fill="#1E120A" opacity="0.7"/>
+          <!-- Reflective strips -->
+          <rect x="28" y="100" width="104" height="6" fill="rgba(242,232,213,0.6)" rx="1"/>
+          <rect x="28" y="130" width="104" height="6" fill="rgba(242,232,213,0.6)" rx="1"/>
+          <!-- Logo on back -->
+          <text x="80" y="78" font-family="serif" font-size="8" fill="#1E120A" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <text x="80" y="88" font-family="sans-serif" font-size="5.5" fill="rgba(30,18,10,0.7)" text-anchor="middle">Furniture Works · Lahore</text>
+          <!-- Zipper -->
+          <line x1="80" y1="62" x2="80" y2="170" stroke="rgba(30,18,10,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        </svg>
+        <div style="position:absolute;top:14px;right:14px;font-size:10px;color:rgba(30,18,10,.5);font-weight:700">Gold/Black</div>
+      </div>
+      <div class="uniform-label">
+        <strong>Hi-Vis Safety Vest</strong>
+        <span>Antique Gold with black side panels · Reflective strips · "Ustad Hamid Furniture Works" on back · For construction & commercial sites</span>
+      </div>
+    </div>
+
+    <!-- Work Jacket -->
+    <div class="uniform-card">
+      <div class="uniform-preview" style="background:#2A1A0E">
+        <svg width="170" height="210" viewBox="0 0 170 210">
+          <!-- Jacket body -->
+          <path d="M38 38 L5 65 L25 80 L25 185 L145 185 L145 80 L165 65 L132 38 L112 52 Q85 65 58 52 Z" fill="#4A2C17" stroke="#6B3D20" stroke-width="1.5"/>
+          <!-- Collar -->
+          <path d="M58 52 L68 65 L85 72 L102 65 L112 52" fill="#6B3D20" stroke="#8B5E3C" stroke-width="1"/>
+          <!-- Sleeves detail -->
+          <path d="M5 65 L25 80" fill="none" stroke="#6B3D20" stroke-width="2"/>
+          <path d="M145 80 L165 65" fill="none" stroke="#6B3D20" stroke-width="2"/>
+          <!-- Gold cuff stripe -->
+          <rect x="5" y="176" width="20" height="4" rx="1" fill="#C9953A" opacity="0.6"/>
+          <rect x="145" y="176" width="20" height="4" rx="1" fill="#C9953A" opacity="0.6"/>
+          <!-- Zipper -->
+          <line x1="85" y1="70" x2="85" y2="185" stroke="#8B5E3C" stroke-width="2"/>
+          <!-- Chest pocket -->
+          <rect x="95" y="92" width="32" height="22" rx="2" fill="#3A2010" stroke="#6B3D20" stroke-width="0.8"/>
+          <!-- Left chest embroidery -->
+          <circle cx="52" cy="100" r="13" fill="#1E120A" stroke="#C9953A" stroke-width="1.2"/>
+          <text x="52" y="97" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="52" y="105" font-family="sans-serif" font-size="4" fill="rgba(201,149,58,0.5)" text-anchor="middle">1984</text>
+          <!-- Back text -->
+          <text x="85" y="145" font-family="serif" font-size="9" fill="rgba(242,232,213,0.15)" text-anchor="middle">BACK: Full Logo</text>
+        </svg>
+      </div>
+      <div class="uniform-label">
+        <strong>Work Jacket / Bomber</strong>
+        <span>Mahogany with gold cuff stripes · Left chest: embroidered monogram · Back: full Ustad Hamid Furniture Works text · For cooler months</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Uniform spec notes -->
+  <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+    <div style="padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Embroidery Colors</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.6">Thread 1: Antique Gold (#C9953A)<br>Thread 2: Warm Cream (#F2E8D5)<br>Thread 3: Deep Walnut (#1E120A)</div>
+    </div>
+    <div style="padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Uniform Colors</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.6">Primary: Deep Walnut (#1E120A)<br>Secondary: Mahogany (#4A2C17)<br>Accent: Antique Gold (#C9953A)</div>
+    </div>
+    <div style="padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Where to Order</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.6">Any uniform printing shop in Lahore can print/embroider from these specs. Provide hex codes and SVG logo file.</div>
+    </div>
+    <div style="padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Priority Order</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.5);line-height:1.6">1st: T-shirts (daily use)<br>2nd: Caps (visibility)<br>3rd: Polo (client meetings)<br>4th: Apron (workshop)</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ SECTION 4 — MERCH ══════════════ -->
+<div class="section" id="merch">
+  <div class="section-eyebrow">04 — Branded Merchandise</div>
+  <div class="section-title">Merch & Giveaways</div>
+  <div class="section-sub">Give clients something to remember you by — and something that keeps Ustad Hamid's brand in their home long after the job is done.</div>
+
+  <div class="merch-grid">
+
+    <!-- Mug -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="120" height="150" viewBox="0 0 120 150">
+          <path d="M25 40 L22 130 Q60 138 98 130 L95 40 Z" fill="#1E120A" stroke="#4A2C17" stroke-width="1.5"/>
+          <path d="M95 60 Q115 65 115 85 Q115 105 95 110" fill="none" stroke="#4A2C17" stroke-width="3" stroke-linecap="round"/>
+          <path d="M25 40 Q60 35 95 40" fill="none" stroke="#C9953A" stroke-width="2"/>
+          <path d="M22 128 Q60 136 98 128" fill="none" stroke="#C9953A" stroke-width="1.5"/>
+          <!-- Logo on mug -->
+          <circle cx="60" cy="88" r="22" fill="#4A2C17" stroke="#C9953A" stroke-width="1"/>
+          <text x="60" y="84" font-family="serif" font-size="10" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <line x1="44" y1="89" x2="76" y2="89" stroke="rgba(201,149,58,0.4)" stroke-width="0.8"/>
+          <text x="60" y="97" font-family="sans-serif" font-size="5" fill="rgba(242,232,213,0.4)" text-anchor="middle">Est. 1984</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Coffee Mug</strong> · Deep Walnut ceramic, gold monogram · Give to clients on first visit or major job completion</div>
+    </div>
+
+    <!-- Tote Bag -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="130" height="160" viewBox="0 0 130 160">
+          <!-- Handles -->
+          <path d="M42 30 Q42 12 55 12 Q68 12 68 30" fill="none" stroke="#4A2C17" stroke-width="4" stroke-linecap="round"/>
+          <path d="M62 30 Q62 12 75 12 Q88 12 88 30" fill="none" stroke="#4A2C17" stroke-width="4" stroke-linecap="round"/>
+          <!-- Bag body -->
+          <path d="M18 32 L25 145 Q65 152 105 145 L112 32 Z" fill="#F2E8D5" stroke="#D4C4A8" stroke-width="1"/>
+          <!-- Side gusset suggestion -->
+          <line x1="18" y1="32" x2="25" y2="145" stroke="#D4C4A8" stroke-width="0.8"/>
+          <line x1="112" y1="32" x2="105" y2="145" stroke="#D4C4A8" stroke-width="0.8"/>
+          <!-- Logo print -->
+          <text x="65" y="72" font-family="serif" font-size="9" fill="#1E120A" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <text x="65" y="84" font-family="serif" font-size="9" fill="#C9953A" text-anchor="middle" font-weight="bold">Furniture Works</text>
+          <line x1="32" y1="89" x2="98" y2="89" stroke="rgba(30,18,10,0.2)" stroke-width="0.8"/>
+          <text x="65" y="98" font-family="sans-serif" font-size="5.5" fill="#8B5E3C" text-anchor="middle">Est. 1984 · Lahore, Pakistan</text>
+          <text x="65" y="110" font-family="sans-serif" font-size="5" fill="#8B5E3C" text-anchor="middle">0300-4830866</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Canvas Tote Bag</strong> · Warm Cream canvas, brown print · For carrying material samples, tools, or client documents</div>
+    </div>
+
+    <!-- Keychain -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="100" height="160" viewBox="0 0 100 160">
+          <!-- Key ring -->
+          <circle cx="50" cy="25" r="12" fill="none" stroke="#C9953A" stroke-width="2.5"/>
+          <circle cx="50" cy="25" r="7" fill="none" stroke="rgba(201,149,58,0.4)" stroke-width="1"/>
+          <!-- Chain -->
+          <line x1="50" y1="37" x2="50" y2="50" stroke="#C9953A" stroke-width="2"/>
+          <!-- Keychain fob — wood shape -->
+          <rect x="22" y="50" width="56" height="80" rx="6" fill="#8B5E3C"/>
+          <rect x="24" y="52" width="52" height="76" rx="5" fill="#6B3D20"/>
+          <!-- Brand on fob -->
+          <circle cx="50" cy="75" r="18" fill="#4A2C17" stroke="#C9953A" stroke-width="1.2"/>
+          <text x="50" y="72" font-family="serif" font-size="10" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="50" y="82" font-family="sans-serif" font-size="5" fill="rgba(201,149,58,0.5)" text-anchor="middle">1984</text>
+          <text x="50" y="110" font-family="sans-serif" font-size="5.5" fill="rgba(242,232,213,0.3)" text-anchor="middle">Furniture Works</text>
+          <text x="50" y="120" font-family="sans-serif" font-size="5" fill="rgba(242,232,213,0.2)" text-anchor="middle">Lahore</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Wooden Keychain</strong> · Real wood fob with laser-engraved UH monogram · Give to every client — keeps your number handy</div>
+    </div>
+
+    <!-- Pen -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="80" height="200" viewBox="0 0 80 200">
+          <!-- Pen body -->
+          <rect x="28" y="20" width="24" height="140" rx="4" fill="#1E120A" stroke="#4A2C17" stroke-width="1.5"/>
+          <!-- Gold clip -->
+          <rect x="50" y="16" width="4" height="50" rx="2" fill="#C9953A"/>
+          <circle cx="52" cy="68" r="3" fill="#C9953A"/>
+          <!-- Gold ring top -->
+          <rect x="27" y="18" width="26" height="5" rx="2" fill="#C9953A"/>
+          <!-- Tip -->
+          <path d="M29 160 L40 178 L51 160 Z" fill="#4A2C17"/>
+          <circle cx="40" cy="178" r="2" fill="#C9953A"/>
+          <!-- Brand on body -->
+          <text x="40" y="80" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold" transform="rotate(-90, 40, 80)">Ustad Hamid Furniture Works · Lahore · Est. 1984</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Branded Pen</strong> · Deep Walnut body with gold trim · Name + number printed on barrel · Leave behind at every estimate visit</div>
+    </div>
+
+    <!-- Notepad -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="130" height="170" viewBox="0 0 130 170">
+          <!-- Notepad body -->
+          <rect x="15" y="20" width="100" height="140" rx="3" fill="#FAF7F0" stroke="#E8D8B8" stroke-width="1.5"/>
+          <!-- Header strip -->
+          <rect x="15" y="20" width="100" height="36" rx="3" fill="#1E120A"/>
+          <rect x="15" y="44" width="100" height="12" fill="#1E120A"/>
+          <!-- Header content -->
+          <text x="65" y="33" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">Ustad Hamid Furniture Works</text>
+          <text x="65" y="43" font-family="sans-serif" font-size="5" fill="rgba(242,232,213,0.4)" text-anchor="middle">Est. 1984 · Lahore · 0323-4702353</text>
+          <!-- Lines -->
+          <line x1="25" y1="72" x2="105" y2="72" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="25" y1="84" x2="105" y2="84" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="25" y1="96" x2="105" y2="96" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="25" y1="108" x2="105" y2="108" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="25" y1="120" x2="105" y2="120" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="25" y1="132" x2="105" y2="132" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="25" y1="144" x2="105" y2="144" stroke="#E8D8B8" stroke-width="0.8"/>
+          <!-- Bottom contact -->
+          <text x="65" y="155" font-family="sans-serif" font-size="5" fill="#8B5E3C" text-anchor="middle">WhatsApp: 0300-4830866</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Branded Notepad</strong> · Ivory with walnut header · Used for measurements, quotes, notes · Leave at client homes</div>
+    </div>
+
+    <!-- Tape Measure -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <!-- Tape measure body -->
+          <rect x="20" y="25" width="90" height="80" rx="10" fill="#C9953A" stroke="#9B6E22" stroke-width="2"/>
+          <rect x="22" y="27" width="86" height="76" rx="9" fill="#E8B86D"/>
+          <!-- Belt clip -->
+          <rect x="90" y="18" width="12" height="30" rx="3" fill="#9B6E22"/>
+          <!-- Tape slot -->
+          <rect x="20" y="55" width="16" height="20" rx="3" fill="#9B6E22"/>
+          <rect x="8" y="60" width="20" height="10" rx="2" fill="#F5C860"/>
+          <!-- Logo on face -->
+          <circle cx="65" cy="65" r="24" fill="#1E120A" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="65" y="61" font-family="serif" font-size="10" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <line x1="49" y1="67" x2="81" y2="67" stroke="rgba(201,149,58,0.3)" stroke-width="0.8"/>
+          <text x="65" y="75" font-family="sans-serif" font-size="5" fill="rgba(242,232,213,0.35)" text-anchor="middle">Est. 1984</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Branded Tape Measure</strong> · Gold body with UH logo · Practical gift clients actually keep and use · Logo visible every time</div>
+    </div>
+
+    <!-- Wooden coaster set -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="140" height="160" viewBox="0 0 140 160">
+          <!-- Stack effect -->
+          <ellipse cx="72" cy="132" rx="46" ry="8" fill="#5C3A18" opacity="0.5"/>
+          <ellipse cx="70" cy="125" rx="46" ry="8" fill="#6B3D20" opacity="0.7"/>
+          <!-- Main coaster -->
+          <circle cx="70" cy="90" r="48" fill="#8B5E3C"/>
+          <circle cx="70" cy="90" r="46" fill="#6B3D20"/>
+          <circle cx="70" cy="90" r="38" fill="#5C3A18"/>
+          <!-- Wood grain lines -->
+          <path d="M30 75 Q70 70 110 75" fill="none" stroke="rgba(42,17,6,0.2)" stroke-width="1"/>
+          <path d="M26 85 Q70 80 114 85" fill="none" stroke="rgba(42,17,6,0.2)" stroke-width="1"/>
+          <path d="M26 95 Q70 90 114 95" fill="none" stroke="rgba(42,17,6,0.2)" stroke-width="1"/>
+          <path d="M30 105 Q70 100 110 105" fill="none" stroke="rgba(42,17,6,0.2)" stroke-width="1"/>
+          <!-- Brand engraved -->
+          <circle cx="70" cy="90" r="26" fill="rgba(30,18,10,0.5)" stroke="rgba(201,149,58,0.3)" stroke-width="1"/>
+          <text x="70" y="86" font-family="serif" font-size="11" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <line x1="52" y1="92" x2="88" y2="92" stroke="rgba(201,149,58,0.35)" stroke-width="0.8"/>
+          <text x="70" y="100" font-family="sans-serif" font-size="5.5" fill="rgba(201,149,58,0.4)" text-anchor="middle">1984</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Wooden Coaster Set</strong> · Real wood with laser-engraved UH mark · Premium gift for high-value clients · Set of 4</div>
+    </div>
+
+    <!-- Sticker sheet -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A1A0E;min-height:200px">
+        <svg width="140" height="160" viewBox="0 0 140 160">
+          <!-- Sheet background -->
+          <rect x="10" y="10" width="120" height="140" rx="4" fill="#FAF7F0" stroke="#E8D8B8" stroke-width="1"/>
+          <!-- Sticker 1 - round -->
+          <circle cx="38" cy="42" r="22" fill="#1E120A" stroke="#C9953A" stroke-width="1"/>
+          <text x="38" y="39" font-family="serif" font-size="8" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="38" y="48" font-family="sans-serif" font-size="4" fill="rgba(201,149,58,0.5)" text-anchor="middle">1984</text>
+          <!-- Sticker 2 - rect -->
+          <rect x="68" y="20" width="52" height="28" rx="3" fill="#4A2C17" stroke="#C9953A" stroke-width="0.8"/>
+          <text x="94" y="31" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <text x="94" y="40" font-family="sans-serif" font-size="5" fill="rgba(242,232,213,0.4)" text-anchor="middle">Furniture Works</text>
+          <!-- Sticker 3 - gold oval -->
+          <ellipse cx="38" cy="90" rx="24" ry="14" fill="#C9953A" stroke="#9B6E22" stroke-width="1"/>
+          <text x="38" y="87" font-family="serif" font-size="7" fill="#1E120A" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <text x="38" y="95" font-family="sans-serif" font-size="4.5" fill="rgba(30,18,10,0.6)" text-anchor="middle">Est. 1984</text>
+          <!-- Sticker 4 - small round -->
+          <circle cx="80" cy="80" r="14" fill="#FAF7F0" stroke="#1E120A" stroke-width="1.5"/>
+          <text x="80" y="77" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="80" y="85" font-family="sans-serif" font-size="4" fill="#8B5E3C" text-anchor="middle">LHR</text>
+          <!-- Sticker 5 - banner -->
+          <rect x="20" y="112" width="100" height="22" rx="2" fill="#1E120A"/>
+          <text x="70" y="121" font-family="serif" font-size="7" fill="#C9953A" text-anchor="middle" font-weight="bold">Ustad Hamid Furniture Works</text>
+          <text x="70" y="129" font-family="sans-serif" font-size="4.5" fill="rgba(242,232,213,0.4)" text-anchor="middle">Lahore · Est. 1984 · 0300-4830866</text>
+          <!-- Sticker 6 - wood texture round -->
+          <circle cx="112" cy="90" r="16" fill="#8B5E3C"/>
+          <text x="112" y="87" font-family="serif" font-size="7" fill="#F2E8D5" text-anchor="middle" font-weight="bold">UH</text>
+          <text x="112" y="97" font-family="sans-serif" font-size="4" fill="rgba(242,232,213,0.4)" text-anchor="middle">Wood</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Sticker Sheet</strong> · 6 sticker variants · For packaging, deliveries, tools, helmets, site boards, and giveaways</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ SECTION 5 — VEHICLE WRAP ══════════════ -->
+<div class="section" id="vehicle">
+  <div class="section-eyebrow">05 — Vehicle Branding</div>
+  <div class="section-title">Van / Truck Wrap</div>
+  <div class="section-sub">His van is a moving billboard. Every job site visit, every Lahore street — it advertises Ustad Hamid for free. This is the single highest-visibility marketing asset.</div>
+
+  <div class="asset-card" style="margin-bottom:16px">
+    <div class="preview" style="background:#1A1A1A;min-height:220px;padding:20px 16px">
+      <svg width="100%" viewBox="0 0 700 260" style="max-width:700px">
+        <!-- Van body side -->
+        <rect x="20" y="60" width="620" height="160" rx="8" fill="#1E120A" stroke="#4A2C17" stroke-width="2"/>
+        <!-- Windows -->
+        <rect x="520" y="70" width="80" height="70" rx="4" fill="#2A3A4A" stroke="#4A6080" stroke-width="1.5" opacity="0.7"/>
+        <rect x="415" y="70" width="95" height="70" rx="4" fill="#2A3A4A" stroke="#4A6080" stroke-width="1.5" opacity="0.7"/>
+        <!-- Cab window -->
+        <rect x="565" y="68" width="70" height="65" rx="4" fill="#2A3A4A" opacity="0.5"/>
+        <!-- Door line -->
+        <line x1="505" y1="60" x2="505" y2="220" stroke="#2A2A2A" stroke-width="1.5"/>
+        <line x1="400" y1="60" x2="400" y2="220" stroke="#2A2A2A" stroke-width="1.5"/>
+        <!-- Wheels -->
+        <circle cx="120" cy="222" r="30" fill="#2A2A2A" stroke="#4A4A4A" stroke-width="2"/>
+        <circle cx="120" cy="222" r="18" fill="#3A3A3A"/>
+        <circle cx="120" cy="222" r="6" fill="#C9953A"/>
+        <circle cx="560" cy="222" r="30" fill="#2A2A2A" stroke="#4A4A4A" stroke-width="2"/>
+        <circle cx="560" cy="222" r="18" fill="#3A3A3A"/>
+        <circle cx="560" cy="222" r="6" fill="#C9953A"/>
+        <!-- Front bumper -->
+        <rect x="598" y="180" width="42" height="42" rx="4" fill="#2A2A2A" stroke="#4A4A4A" stroke-width="1"/>
+        <!-- Gold side stripe -->
+        <rect x="20" y="195" width="620" height="5" rx="0" fill="#C9953A" opacity="0.8"/>
+        <rect x="20" y="62" width="620" height="5" rx="0" fill="#C9953A" opacity="0.6"/>
+        <!-- MAIN LOGO AREA — Left panel -->
+        <text x="55" y="115" font-family="serif" font-size="11" fill="rgba(201,149,58,0.35)" font-weight="bold">Est.</text>
+        <text x="55" y="128" font-family="serif" font-size="11" fill="rgba(201,149,58,0.35)" font-weight="bold">1984</text>
+        <!-- Main name -->
+        <text x="195" y="118" font-family="serif" font-size="28" fill="#F2E8D5" font-weight="bold" text-anchor="middle">Ustad Hamid</text>
+        <text x="195" y="148" font-family="serif" font-size="22" fill="#C9953A" font-weight="bold" text-anchor="middle">Furniture Works</text>
+        <line x1="60" y1="155" x2="330" y2="155" stroke="rgba(201,149,58,0.3)" stroke-width="1"/>
+        <text x="195" y="167" font-family="sans-serif" font-size="9" fill="rgba(242,232,213,0.4)" text-anchor="middle" letter-spacing="2">MASTER CARPENTER · LAHORE</text>
+        <!-- Services list on rear panel -->
+        <text x="450" y="98" font-family="sans-serif" font-size="9" fill="rgba(242,232,213,0.5)" font-weight="bold">✦ Custom Wardrobes &amp; Kitchens</text>
+        <text x="450" y="112" font-family="sans-serif" font-size="9" fill="rgba(242,232,213,0.5)" font-weight="bold">✦ Beds, TV Walls &amp; Interiors</text>
+        <text x="450" y="126" font-family="sans-serif" font-size="9" fill="rgba(242,232,213,0.5)" font-weight="bold">✦ Office &amp; Commercial Fit-outs</text>
+        <text x="450" y="140" font-family="sans-serif" font-size="9" fill="rgba(242,232,213,0.5)" font-weight="bold">✦ Repair, Polish &amp; Renovation</text>
+        <text x="450" y="154" font-family="sans-serif" font-size="9" fill="rgba(242,232,213,0.5)" font-weight="bold">✦ Build from Any Photo</text>
+        <!-- Phone numbers -->
+        <rect x="438" y="164" width="190" height="22" rx="2" fill="#C9953A"/>
+        <text x="533" y="178" font-family="sans-serif" font-size="11" fill="#1E120A" font-weight="bold" text-anchor="middle">📞 0323-4702353  💬 0300-4830866</text>
+        <!-- Website -->
+        <text x="533" y="193" font-family="sans-serif" font-size="8" fill="rgba(242,232,213,0.3)" text-anchor="middle">ustadhamidfurniture.com</text>
+      </svg>
+    </div>
+    <div class="label"><strong>Side Panel Wrap — Van / Pickup</strong> · Deep Walnut background · Gold accent stripes · Name, services list, and phone numbers clearly visible from 20+ metres</div>
+  </div>
+
+  <!-- Back of van -->
+  <div class="asset-card">
+    <div class="preview" style="background:#1A1A1A;min-height:240px;padding:20px 16px">
+      <svg width="100%" viewBox="0 0 400 300" style="max-width:400px">
+        <!-- Van back -->
+        <rect x="20" y="20" width="360" height="240" rx="6" fill="#1E120A" stroke="#4A2C17" stroke-width="2"/>
+        <!-- Back doors split -->
+        <line x1="200" y1="20" x2="200" y2="260" stroke="#2A2A2A" stroke-width="2"/>
+        <!-- Rear windows -->
+        <rect x="35" y="35" width="148" height="90" rx="4" fill="#2A3A4A" opacity="0.5"/>
+        <rect x="217" y="35" width="148" height="90" rx="4" fill="#2A3A4A" opacity="0.5"/>
+        <!-- Gold stripe top/bottom -->
+        <rect x="20" y="22" width="360" height="5" fill="#C9953A" opacity="0.7"/>
+        <rect x="20" y="255" width="360" height="5" fill="#C9953A" opacity="0.7"/>
+        <!-- Main logo centred -->
+        <circle cx="200" cy="190" r="48" fill="#4A2C17" stroke="#C9953A" stroke-width="1.5" opacity="0.9"/>
+        <text x="200" y="182" font-family="serif" font-size="22" fill="#C9953A" text-anchor="middle" font-weight="bold">UH</text>
+        <line x1="168" y1="190" x2="232" y2="190" stroke="rgba(201,149,58,0.4)" stroke-width="1"/>
+        <text x="200" y="202" font-family="sans-serif" font-size="8" fill="rgba(242,232,213,0.4)" text-anchor="middle">Est. 1984</text>
+        <!-- Phone big and clear on doors -->
+        <text x="100" y="160" font-family="sans-serif" font-size="13" fill="#C9953A" text-anchor="middle" font-weight="bold">0323-4702353</text>
+        <text x="100" y="175" font-family="sans-serif" font-size="10" fill="rgba(242,232,213,0.4)" text-anchor="middle">Call</text>
+        <text x="300" y="160" font-family="sans-serif" font-size="13" fill="#C9953A" text-anchor="middle" font-weight="bold">0300-4830866</text>
+        <text x="300" y="175" font-family="sans-serif" font-size="10" fill="rgba(242,232,213,0.4)" text-anchor="middle">WhatsApp</text>
+        <!-- Tagline -->
+        <text x="200" y="250" font-family="sans-serif" font-size="8" fill="rgba(242,232,213,0.25)" text-anchor="middle">Serving All of Lahore · ustadhamidfurniture.com</text>
+      </svg>
+    </div>
+    <div class="label"><strong>Rear Panel Wrap</strong> · UH monogram badge centre · Phone number on each door — readable at a traffic stop · Brand impression behind every delivery</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ SECTION 6 — STATIONERY ══════════════ -->
+<div class="section" id="stationery">
+  <div class="section-eyebrow">06 — Stationery</div>
+  <div class="section-title">Letterhead, Invoice & Envelope</div>
+  <div class="section-sub">Professional stationery for quotes, invoices, contracts, and correspondence. Every document reinforces the brand.</div>
+
+  <div class="stationery-grid">
+
+    <!-- Letterhead -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A2A2A;min-height:320px;padding:16px">
+        <svg width="100%" viewBox="0 0 320 420" style="max-width:320px">
+          <rect x="0" y="0" width="320" height="420" fill="#FAF7F0"/>
+          <!-- Header bar -->
+          <rect x="0" y="0" width="320" height="70" fill="#1E120A"/>
+          <!-- Gold left accent -->
+          <rect x="0" y="0" width="4" height="420" fill="#C9953A"/>
+          <!-- Header content -->
+          <text x="170" y="24" font-family="serif" font-size="11" fill="#C9953A" text-anchor="middle" font-weight="bold">Ustad Hamid Furniture Works</text>
+          <line x1="30" y1="30" x2="310" y2="30" stroke="rgba(201,149,58,0.25)" stroke-width="0.8"/>
+          <text x="170" y="43" font-family="sans-serif" font-size="7" fill="rgba(242,232,213,0.45)" text-anchor="middle">Master Carpenter · Est. 1984 · Dharampura, Lahore</text>
+          <text x="170" y="55" font-family="sans-serif" font-size="7" fill="rgba(201,149,58,0.6)" text-anchor="middle">📞 0323-4702353  ·  💬 0300-4830866  ·  ustadhamidfurniture.com</text>
+          <!-- Monogram watermark -->
+          <text x="160" y="260" font-family="serif" font-size="120" fill="rgba(74,44,23,0.05)" text-anchor="middle" font-weight="bold">UH</text>
+          <!-- Body lines -->
+          <line x1="20" y1="100" x2="300" y2="100" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="20" y1="115" x2="300" y2="115" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="20" y1="130" x2="300" y2="130" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="20" y1="145" x2="300" y2="145" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="20" y1="160" x2="300" y2="160" stroke="#E8D8B8" stroke-width="0.8"/>
+          <line x1="20" y1="175" x2="300" y2="175" stroke="#E8D8B8" stroke-width="0.8"/>
+          <!-- Footer -->
+          <rect x="0" y="398" width="320" height="22" fill="#4A2C17"/>
+          <text x="160" y="412" font-family="sans-serif" font-size="6" fill="rgba(242,232,213,0.4)" text-anchor="middle">Ustad Hamid Furniture Works · Dharampura, Lahore · Est. 1984</text>
+        </svg>
+      </div>
+      <div class="label"><strong>A4 Letterhead</strong> · For quotes, contracts, formal correspondence · Gold left accent + walnut header · UH watermark on body</div>
+    </div>
+
+    <!-- Invoice -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A2A2A;min-height:320px;padding:16px">
+        <svg width="100%" viewBox="0 0 320 420" style="max-width:320px">
+          <rect x="0" y="0" width="320" height="420" fill="#FAF7F0"/>
+          <!-- Gold left bar -->
+          <rect x="0" y="0" width="4" height="420" fill="#C9953A"/>
+          <!-- Header -->
+          <rect x="0" y="0" width="320" height="65" fill="#1E120A"/>
+          <text x="14" y="24" font-family="serif" font-size="11" fill="#C9953A" font-weight="bold">Ustad Hamid</text>
+          <text x="14" y="38" font-family="serif" font-size="9" fill="#C9953A">Furniture Works</text>
+          <text x="14" y="52" font-family="sans-serif" font-size="6" fill="rgba(242,232,213,0.35)">0323-4702353 · 0300-4830866</text>
+          <!-- INVOICE label -->
+          <rect x="225" y="12" width="82" height="28" rx="2" fill="#C9953A"/>
+          <text x="266" y="30" font-family="sans-serif" font-size="12" fill="#1E120A" text-anchor="middle" font-weight="bold">INVOICE</text>
+          <!-- Invoice meta -->
+          <text x="14" y="88" font-family="sans-serif" font-size="7" fill="#8B5E3C" font-weight="bold">Invoice No:</text>
+          <text x="14" y="100" font-family="sans-serif" font-size="7" fill="#8B5E3C" font-weight="bold">Date:</text>
+          <text x="14" y="112" font-family="sans-serif" font-size="7" fill="#8B5E3C" font-weight="bold">Bill To:</text>
+          <!-- Table header -->
+          <rect x="10" y="126" width="300" height="16" rx="1" fill="#4A2C17"/>
+          <text x="16" y="137" font-family="sans-serif" font-size="6.5" fill="#C9953A" font-weight="bold">Description</text>
+          <text x="240" y="137" font-family="sans-serif" font-size="6.5" fill="#C9953A" font-weight="bold">Qty</text>
+          <text x="275" y="137" font-family="sans-serif" font-size="6.5" fill="#C9953A" font-weight="bold">Amount</text>
+          <!-- Table rows -->
+          <line x1="10" y1="158" x2="310" y2="158" stroke="#E8D8B8" stroke-width="0.7"/>
+          <line x1="10" y1="172" x2="310" y2="172" stroke="#E8D8B8" stroke-width="0.7"/>
+          <line x1="10" y1="186" x2="310" y2="186" stroke="#E8D8B8" stroke-width="0.7"/>
+          <line x1="10" y1="200" x2="310" y2="200" stroke="#E8D8B8" stroke-width="0.7"/>
+          <!-- Total box -->
+          <rect x="200" y="220" width="110" height="40" rx="2" fill="#4A2C17"/>
+          <text x="210" y="234" font-family="sans-serif" font-size="7" fill="rgba(242,232,213,0.5)" font-weight="bold">TOTAL (PKR)</text>
+          <text x="210" y="250" font-family="serif" font-size="14" fill="#C9953A" font-weight="bold">____________</text>
+          <!-- Stamp area -->
+          <circle cx="70" cy="340" r="32" fill="none" stroke="rgba(74,44,23,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="70" y="336" font-family="sans-serif" font-size="6" fill="rgba(139,94,60,0.3)" text-anchor="middle">Stamp /</text>
+          <text x="70" y="346" font-family="sans-serif" font-size="6" fill="rgba(139,94,60,0.3)" text-anchor="middle">Signature</text>
+          <!-- Footer -->
+          <rect x="0" y="398" width="320" height="22" fill="#4A2C17"/>
+          <text x="160" y="412" font-family="sans-serif" font-size="6" fill="rgba(242,232,213,0.35)" text-anchor="middle">Thank you for your business · Ustad Hamid Furniture Works · Est. 1984</text>
+        </svg>
+      </div>
+      <div class="label"><strong>Invoice / Receipt Template</strong> · Professional billing document · Gold "INVOICE" badge · Walnut header · Total box + stamp/signature area</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ SECTION 7 — SITE BOARD / SIGNAGE ══════════════ -->
+<div class="section" id="signage">
+  <div class="section-eyebrow">07 — Signage</div>
+  <div class="section-title">Site Board & Banners</div>
+  <div class="section-sub">A site board outside every job is free advertising to every neighbour and passerby. This is how word spreads in a locality.</div>
+
+  <div class="grid-2">
+
+    <!-- Site Board -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A2A2A;min-height:260px">
+        <svg width="100%" viewBox="0 0 380 220" style="max-width:380px">
+          <!-- Board -->
+          <rect x="10" y="10" width="360" height="190" rx="4" fill="#1E120A" stroke="#C9953A" stroke-width="2"/>
+          <!-- Gold inner border -->
+          <rect x="16" y="16" width="348" height="178" rx="3" fill="none" stroke="rgba(201,149,58,0.25)" stroke-width="1"/>
+          <!-- Top strip -->
+          <rect x="10" y="10" width="360" height="8" rx="4" fill="#C9953A"/>
+          <!-- Content -->
+          <text x="190" y="56" font-family="serif" font-size="11" fill="rgba(201,149,58,0.5)" text-anchor="middle">Work in Progress</text>
+          <text x="190" y="80" font-family="serif" font-size="22" fill="#F2E8D5" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <text x="190" y="102" font-family="serif" font-size="17" fill="#C9953A" text-anchor="middle" font-weight="bold">Furniture Works</text>
+          <line x1="60" y1="110" x2="320" y2="110" stroke="rgba(201,149,58,0.2)" stroke-width="1"/>
+          <text x="190" y="124" font-family="sans-serif" font-size="8" fill="rgba(242,232,213,0.4)" text-anchor="middle">MASTER CARPENTER · EST. 1984 · LAHORE</text>
+          <!-- Contact box -->
+          <rect x="50" y="136" width="280" height="32" rx="2" fill="#C9953A"/>
+          <text x="190" y="148" font-family="sans-serif" font-size="9" fill="#1E120A" text-anchor="middle" font-weight="bold">📞 0323-4702353</text>
+          <text x="190" y="161" font-family="sans-serif" font-size="9" fill="#1E120A" text-anchor="middle" font-weight="bold">💬 WhatsApp: 0300-4830866</text>
+          <!-- Bottom strip -->
+          <rect x="10" y="192" width="360" height="8" rx="4" fill="#C9953A"/>
+        </svg>
+      </div>
+      <div class="label"><strong>Site Board (4ft × 2ft)</strong> · Displayed at every active job site · Contact number readable from the street · Deep Walnut + Gold standard colours</div>
+    </div>
+
+    <!-- Roll-up banner / flex board -->
+    <div class="asset-card">
+      <div class="preview" style="background:#2A2A2A;min-height:260px">
+        <svg width="100%" viewBox="0 0 200 380" style="max-width:160px">
+          <!-- Banner body -->
+          <rect x="10" y="10" width="180" height="340" rx="3" fill="#FAF7F0" stroke="#E8D8B8" stroke-width="1.5"/>
+          <!-- Walnut header -->
+          <rect x="10" y="10" width="180" height="90" rx="3" fill="#1E120A"/>
+          <rect x="10" y="88" width="180" height="12" fill="#1E120A"/>
+          <!-- Gold stripe -->
+          <rect x="10" y="10" width="180" height="4" fill="#C9953A" rx="2"/>
+          <!-- Header content -->
+          <text x="100" y="38" font-family="serif" font-size="10" fill="#F2E8D5" text-anchor="middle" font-weight="bold">Ustad Hamid</text>
+          <text x="100" y="52" font-family="serif" font-size="9" fill="#C9953A" text-anchor="middle" font-weight="bold">Furniture Works</text>
+          <line x1="30" y1="58" x2="170" y2="58" stroke="rgba(201,149,58,0.2)" stroke-width="0.8"/>
+          <text x="100" y="70" font-family="sans-serif" font-size="6" fill="rgba(242,232,213,0.4)" text-anchor="middle">Master Carpenter · Est. 1984</text>
+          <text x="100" y="82" font-family="sans-serif" font-size="6" fill="rgba(242,232,213,0.3)" text-anchor="middle">Lahore, Pakistan</text>
+          <!-- Monogram watermark area -->
+          <circle cx="100" cy="170" r="50" fill="rgba(74,44,23,0.05)"/>
+          <text x="100" y="180" font-family="serif" font-size="44" fill="rgba(74,44,23,0.08)" text-anchor="middle" font-weight="bold">UH</text>
+          <!-- Services list -->
+          <text x="30" y="130" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ Custom Wardrobes</text>
+          <text x="30" y="143" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ Kitchen Cabinets</text>
+          <text x="30" y="156" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ Bedroom Furniture</text>
+          <text x="30" y="169" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ TV / Media Walls</text>
+          <text x="30" y="182" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ Office Interiors</text>
+          <text x="30" y="195" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ Wood Flooring</text>
+          <text x="30" y="208" font-family="sans-serif" font-size="7" fill="#4A2C17" font-weight="bold">✦ Polish &amp; Renovation</text>
+          <text x="30" y="221" font-family="sans-serif" font-size="7" fill="#C9953A" font-weight="bold">✦ Build from Any Photo</text>
+          <!-- Divider -->
+          <line x1="20" y1="232" x2="180" y2="232" stroke="#E8D8B8" stroke-width="0.8"/>
+          <!-- Contact -->
+          <text x="100" y="250" font-family="sans-serif" font-size="8" fill="#4A2C17" text-anchor="middle" font-weight="bold">📞 0323-4702353</text>
+          <text x="100" y="264" font-family="sans-serif" font-size="8" fill="#4A2C17" text-anchor="middle" font-weight="bold">💬 0300-4830866</text>
+          <!-- QR placeholder -->
+          <rect x="68" y="278" width="64" height="44" rx="3" fill="#1E120A"/>
+          <text x="100" y="296" font-family="sans-serif" font-size="6" fill="rgba(201,149,58,0.4)" text-anchor="middle">QR Code</text>
+          <text x="100" y="308" font-family="sans-serif" font-size="5.5" fill="rgba(201,149,58,0.3)" text-anchor="middle">WhatsApp</text>
+          <!-- Website -->
+          <text x="100" y="336" font-family="sans-serif" font-size="6.5" fill="#8B5E3C" text-anchor="middle">ustadhamidfurniture.com</text>
+          <!-- Bottom strip -->
+          <rect x="10" y="346" width="180" height="4" fill="#C9953A" rx="2"/>
+        </svg>
+      </div>
+      <div class="label"><strong>Roll-Up Banner / Flex Board (2ft × 4ft)</strong> · For expos, exhibitions, showrooms, and events · Services list + QR code + contact details</div>
+    </div>
+
+  </div>
+
+  <!-- Usage note -->
+  <div style="margin-top:20px;padding:16px 18px;background:rgba(201,149,58,.07);border:1px solid rgba(201,149,58,.15);border-radius:8px">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Where to use each asset</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+      <div style="font-size:12px;color:rgba(242,232,213,.45);line-height:1.6"><span style="color:rgba(201,149,58,.7);font-weight:700">Site board:</span> Every active job location. Ask the client's permission — they almost always say yes.</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.45);line-height:1.6"><span style="color:rgba(201,149,58,.7);font-weight:700">Roll-up banner:</span> Home expos, local fairs, Lahore exhibitions, any event Ustad Hamid attends.</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.45);line-height:1.6"><span style="color:rgba(201,149,58,.7);font-weight:700">Van wrap:</span> Most important — a single van wrap pays for itself in leads within weeks.</div>
+      <div style="font-size:12px;color:rgba(242,232,213,.45);line-height:1.6"><span style="color:rgba(201,149,58,.7);font-weight:700">Stationery:</span> Use from day one. A professional invoice is a trust signal that justifies higher prices.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="border-top:1px solid rgba(201,149,58,.12);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+  <div>
+    <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--cream)">Ustad Hamid <span style="color:var(--gold)">Furniture Works</span></div>
+    <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,232,213,.25);margin-top:3px">Complete Brand Assets · Est. 1984 · Lahore</div>
+  </div>
+  <div style="font-size:11px;color:rgba(242,232,213,.25)">All assets use: Gold #C9953A · Mahogany #4A2C17 · Walnut #1E120A · Cream #F2E8D5</div>
+</div>
+
+</div><!-- page-wrap -->
+
+<script>
+(function () {
+  var FONT_URL = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Lato:wght@300;400;700;900&display=swap';
+  var SIZES = {
+    logos:      'A5 portrait',
+    marks:      'A5 portrait',
+    uniforms:   'A5 portrait',
+    merch:      'A5 portrait',
+    vehicle:    'A3 landscape',
+    stationery: 'A4 portrait',
+    signage:    'A4 portrait'
+  };
+
+  document.querySelectorAll('.asset-card, .cm-card, .uniform-card').forEach(function (card) {
+    var sec = card.closest('.section');
+    var sid = sec ? sec.id : '';
+    var pageSize = SIZES[sid] || 'A5 portrait';
+
+    var labelEl = card.querySelector('.label, .cm-label, .uniform-label');
+    if (!labelEl) return;
+
+    var nameEl = labelEl.querySelector('strong');
+    var btn = document.createElement('button');
+    btn.className = 'dl-btn';
+    btn.textContent = '\u2193 Download PDF';
+    btn.style.display = 'block';
+
+    (function (c, ps) {
+      btn.addEventListener('click', function () {
+        var prev = c.querySelector('.preview, .cm-preview, .uniform-preview');
+        if (!prev) return;
+        var css = document.querySelector('style').textContent;
+        var pw = window.open('', '_blank');
+        if (!pw) { alert('Please allow popups for this page, then click again.'); return; }
+        pw.document.write(
+          '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+          + '<link href="' + FONT_URL + '" rel="stylesheet">'
+          + '<style>' + css
+          + '@page{size:' + ps + ';margin:10mm}'
+          + 'html,body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;min-height:100%;}'
+          + '.preview,.cm-preview,.uniform-preview{display:flex!important;align-items:center;justify-content:center;'
+          + 'min-height:auto!important;width:100%;padding:20px;box-sizing:border-box;border-radius:0;}'
+          + '</style></head><body>'
+          + prev.outerHTML
+          + '</body></html>'
+        );
+        pw.document.close();
+        setTimeout(function () { pw.focus(); pw.print(); }, 2000);
+      });
+    })(card, pageSize);
+
+    labelEl.appendChild(btn);
+  });
+}());
+</script>
+
+</body>
+</html>
