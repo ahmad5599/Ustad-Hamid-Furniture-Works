@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Admin — Ustad Hamid Furniture Works</title>
+    <style>
+        :root {
+            --w: #1E120A;
+            --m: #4A2C17;
+            --t: #8B5E3C;
+            --g: #C9953A;
+            --c: #F2E8D5;
+            --i: #FAF7F0
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background: var(--i);
+            color: var(--w);
+            font-size: 14px
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: Georgia, serif
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .side {
+            width: 200px;
+            background: var(--w);
+            color: var(--c);
+            padding: 16px 10px;
+            flex-shrink: 0
+        }
+
+        .side .logo {
+            font-family: Georgia, serif;
+            font-weight: 700;
+            padding: 4px 8px 14px;
+            line-height: 1.2
+        }
+
+        .side .logo span {
+            color: var(--g)
+        }
+
+        .side button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px;
+            margin: 2px 0;
+            background: none;
+            border: 0;
+            color: var(--c);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        .side button.on,
+        .side button:hover {
+            background: var(--m);
+            color: var(--g)
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+            min-width: 0
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            background: var(--g);
+            color: var(--w);
+            border: 0;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .btn.o {
+            background: none;
+            border: 1px solid var(--t);
+            color: var(--m)
+        }
+
+        .btn.r {
+            background: #A32D2D;
+            color: #fff
+        }
+
+        .btn.s {
+            padding: 4px 8px;
+            font-size: 12px
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e6dcc7;
+            border-radius: 6px;
+            padding: 12px
+        }
+
+        .card b {
+            display: block;
+            font-size: 22px;
+            font-family: Georgia, serif;
+            color: var(--m)
+        }
+
+        .card small {
+            color: var(--t)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid #e6dcc7
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #eee3cf;
+            font-size: 13px
+        }
+
+        th {
+            background: var(--c);
+            color: var(--m)
+        }
+
+        .tag {
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--c);
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .tag.Paid,
+        .tag.Accepted,
+        .tag.Won {
+            background: #d8f0dc
+        }
+
+        .tag.New,
+        .tag.Sent {
+            background: #fbeccb
+        }
+
+        .tag.Rejected,
+        .tag.Cancelled,
+        .tag.Lost {
+            background: #f7d4d4
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d9c9a8;
+            border-radius: 4px;
+            background: #fff;
+            font: inherit
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--t);
+            text-transform: uppercase;
+            display: block;
+            margin: 8px 0 3px
+        }
+
+        .g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .ed {
+            display: grid;
+            grid-template-columns: minmax(300px, 420px) 1fr;
+            gap: 18px;
+            align-items: start
+        }
+
+        .box {
+            background: #fff;
+            border: 1px solid #e6dcc7;
+            border-radius: 6px;
+            padding: 14px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1.4fr 24px;
+            gap: 4px;
+            margin-bottom: 4px
+        }
+
+        .sheet {
+            background: #fff;
+            width: 100%;
+            max-width: 700px;
+            min-height: 800px;
+            border: 1px solid #ddd;
+            position: relative;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .sh-h {
+            background: var(--w);
+            color: var(--c);
+            padding: 16px 20px;
+            border-left: 5px solid var(--g)
+        }
+
+        .sh-h h2 {
+            color: var(--g);
+            font-size: 19px
+        }
+
+        .sh-h p {
+            font-size: 10px;
+            opacity: .7;
+            margin-top: 2px
+        }
+
+        .sh-b {
+            padding: 18px 20px;
+            flex: 1
+        }
+
+        .sh-f {
+            background: var(--m);
+            color: #cbb;
+            text-align: center;
+            padding: 6px;
+            font-size: 9px
+        }
+
+        .sh-b table {
+            font-size: 11px
+        }
+
+        .tot {
+            margin-left: auto;
+            width: 230px;
+            margin-top: 10px
+        }
+
+        .tot div {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0
+        }
+
+        .tot .gt {
+            font-weight: 700;
+            border-top: 2px solid var(--m);
+            font-size: 14px;
+            color: var(--m)
+        }
+
+        .sign {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+            min-height: 90px
+        }
+
+        .sign img {
+            max-height: 70px;
+            max-width: 180px
+        }
+
+        .stamp {
+            width: 92px;
+            height: 92px;
+            border: 2.5px double var(--m);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--m);
+            font-family: Georgia, serif;
+            font-size: 9px;
+            font-weight: 700;
+            transform: rotate(-10deg);
+            opacity: .8;
+            line-height: 1.3
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--t);
+            margin: 6px 0
+        }
+
+        canvas {
+            border: 1px dashed var(--t);
+            background: #fff;
+            width: 100%;
+            max-width: 360px;
+            touch-action: none
+        }
+
+        @media(max-width:760px) {
+            .app {
+                flex-direction: column
+            }
+
+            .side {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+                padding: 6px
+            }
+
+            .side .logo {
+                display: none
+            }
+
+            .side button {
+                white-space: nowrap;
+                width: auto
+            }
+
+            .ed {
+                grid-template-columns: 1fr
+            }
+
+            .g2 {
+                grid-template-columns: 1fr
+            }
+
+            .main {
+                padding: 12px
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden
+            }
+
+            #sheet,
+            #sheet * {
+                visibility: visible
+            }
+
+            #sheet {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: none;
+                border: 0
+            }
+
+            @page {
+                margin: 0
+            }
+        }
+
+        .rtl {
+            direction: rtl;
+            font-family: 'Noto Nastaliq Urdu', Georgia, serif;
+            line-height: 2.1
+        }
+
+        .rtl .tot {
+            margin-left: 0;
+            margin-right: auto
+        }
+
+        input.rtl,
+        textarea.rtl {
+            direction: rtl;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2
+        }
+    #pb{position:fixed;top:0;left:0;width:100%;height:4px;z-index:9999;overflow:hidden;background:rgba(201,149,58,.25);display:none}#pb.on{display:block}#pb:after{content:'';position:absolute;top:0;left:-40%;width:40%;height:100%;background:#C9953A;animation:pbm 1s ease-in-out infinite}@keyframes pbm{to{left:100%}}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app" id="app"></div>
+    <script>
+        /* === PASTE YOUR FIREBASE CONFIG HERE (Project settings > Your apps) === */
+        const FBCFG = {
+            apiKey: "AIzaSyASCYXvAVn02n_vCEdswX4i0QjUuWfp7TQ",
+            authDomain: "ustad-hamid.firebaseapp.com",
+            projectId: "ustad-hamid",
+            storageBucket: "ustad-hamid.firebasestorage.app",
+            messagingSenderId: "297796336827",
+            appId: "1:297796336827:web:e3a525de15fed8506b7d9e"
+        };
+        const FBON = !FBCFG.apiKey.startsWith('PASTE'); window.user = undefined; const bar = on => { let b = document.getElementById('pb'); if (!b) { b = document.createElement('div'); b.id = 'pb'; document.body.appendChild(b); } b.classList.toggle('on', !!on); };
+        /* === END CONFIG === */
+        const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        let S; try { S = JSON.parse(localStorage.getItem('uhfw')) } catch (e) { }
+        S = S || { c: [], d: [], n: { Quote: 0, Invoice: 0, Letter: 0, Receipt: 0 }, s: { name: 'Ustad Hamid Furniture Works', ph: '0323-4702353', wa: '0300-4830866', addr: 'Dharampura, Lahore', web: '', terms: '50% advance to start work. Balance on delivery. Prices valid for 15 days.', sig: '', stamp: '' } };
+        const save = () => { try { localStorage.setItem('uhfw', JSON.stringify(S)) } catch (e) { alert('Storage full. Download a backup in Settings and remove large images.') }; window.cloudSave && cloudSave() };
+        const T = { Quote: 'Q', Invoice: 'INV', Letter: 'L', Receipt: 'R' }, ST = { Quote: ['Draft', 'Sent', 'Accepted', 'Rejected'], Invoice: ['Draft', 'Sent', 'Paid', 'Cancelled'], Letter: ['Draft', 'Sent'], Receipt: ['Issued'] };
+        const fmt = n => 'Rs. ' + Math.round(n).toLocaleString('en-PK'), sub = d => d.items.reduce((a, i) => a + (+i.q || 0) * (+i.r || 0), 0), tot = d => Math.max(0, sub(d) - (+d.disc || 0)), bal = d => tot(d) - (+d.adv || 0);
+        const cust = id => S.c.find(c => c.id == id) || {}, today = () => new Date().toISOString().slice(0, 10);
+        let tab = 'home', ed = null, cid = null, fl = 'All', q = '';
+        const wa = p => { p = String(p).replace(/\D/g, ''); return p.startsWith('0') ? '92' + p.slice(1) : p };
+        function go(t) { tab = t; ed = null; render() }
+        function render() {
+            if (FBON && !window.user) { $('#app').innerHTML = window.user === undefined ? '<p style="padding:30px">Loading…</p>' : loginV(); return } const N = [['home', 'Dashboard'], ['docs', 'Documents'], ['cust', 'Customers'], ['set', 'Settings']];
+            $('#app').innerHTML = `<div class="side"><div class="logo">Ustad Hamid<br><span>Furniture Works</span></div>${N.map(n => `<button class="${tab == n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('')}${FBON ? '<button onclick="fbOut()">Sign out</button>' : ''}</div><div class="main">${({ home, docs, cust: custV, set, edit, cedit, cdet })[tab]()}</div>`;
+            if (tab == 'set') pad(); if (tab == 'edit') pv()
+        }
+        function home() {
+            const inv = S.d.filter(d => d.type == 'Invoice' && d.status == 'Sent'), m = today().slice(0, 7);
+            const open = inv.reduce((a, d) => a + bal(d), 0), paid = S.d.filter(d => d.type == 'Invoice' && d.status == 'Paid' && d.date.startsWith(m)).reduce((a, d) => a + tot(d), 0);
+            const rec = [...S.d].sort((a, b) => b.id - a.id).slice(0, 6);
+            return `${localStorage.getItem('uhfw_ed') ? `<div class="box" style="background:#fbeccb;margin-bottom:12px">You have an unsaved document. <button class="btn s" onclick="resume()">Resume</button> <button class="btn s o" onclick="localStorage.removeItem('uhfw_ed');render()">Discard</button></div>` : ''}<div class="top"><h1>Dashboard</h1><div><button class="btn" onclick="nd('Quote')">+ Quote</button> <button class="btn" onclick="nd('Invoice')">+ Invoice</button> <button class="btn o" onclick="nd('Letter')">+ Letter</button></div></div>
+<div class="cards"><div class="card"><small>New leads</small><b>${S.c.filter(c => c.st == 'New').length}</b></div><div class="card"><small>Quotes awaiting reply</small><b>${S.d.filter(d => d.type == 'Quote' && d.status == 'Sent').length}</b></div><div class="card"><small>Unpaid invoices</small><b>${fmt(open)}</b></div><div class="card"><small>Paid this month</small><b>${fmt(paid)}</b></div></div>
+${fu()}<h3 style="margin-bottom:8px">Recent documents</h3>${dt(rec)}
+<div class="box" style="margin-top:16px"><h3>Share my details</h3><p class="hint">Send Hamid's card details to anyone on WhatsApp in one tap.</p><button class="btn" onclick="shareCard()">Share on WhatsApp</button> <button class="btn o" onclick="navigator.clipboard.writeText(cardTxt());alert('Copied')">Copy text</button></div>`}
+        const cardTxt = () => `*${S.s.name}*\nMaster Carpenter · Est. 1984\n📞 ${S.s.ph}\n💬 WhatsApp: ${S.s.wa}\n📍 ${S.s.addr}${S.s.web ? '\n🌐 ' + S.s.web : ''}\nWardrobes · Kitchens · Beds · TV walls · Offices · Polish & Repair`;
+        const shareCard = () => window.open('https://wa.me/?text=' + encodeURIComponent(cardTxt()));
+        function dt(l) { return l.length ? `<div style="overflow-x:auto"><table><tr><th>No.</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr>${l.map(d => `<tr><td>${esc(d.no)}</td><td>${esc(cust(d.cid).name || d.nn || '—')}</td><td>${d.date}</td><td>${d.type == 'Letter' ? '—' : fmt(tot(d))}</td><td><span class="tag ${d.status}">${d.status}</span></td><td style="white-space:nowrap">${d.type == 'Invoice' && d.status != 'Paid' ? `<button class="btn s" onclick="mp(${d.id})">Paid</button> ` : ''}<button class="btn s" onclick="od(${d.id})">Open</button> <button class="btn s o" onclick="dup(${d.id})">Copy</button> <button class="btn s r" onclick="dd(${d.id})">Delete</button></td></tr>`).join('')}</table></div>` : '<p class="hint">Nothing here yet.</p>' }
+        function docs() {
+            const l = S.d.filter(d => (fl == 'All' || d.type == fl) && (JSON.stringify(d) + cust(d.cid).name).toLowerCase().includes(q.toLowerCase())).sort((a, b) => b.id - a.id);
+            return `<div class="top"><h1>Documents</h1><div>${Object.keys(T).map(t => `<button class="btn s" onclick="nd('${t}')">+ ${t}</button>`).join(' ')}</div></div><div class="g2" style="margin-bottom:10px"><select onchange="fl=this.value;render()">${['All', ...Object.keys(T)].map(t => `<option ${t == fl ? 'selected' : ''}>${t}</option>`).join('')}</select><input placeholder="Search…" value="${esc(q)}" onchange="q=this.value;render()"></div>${dt(l)}`
+        }
+        function nd(type, c) { ed = { id: Date.now(), type, no: T[type] + '-' + String(S.n[type] + 1).padStart(4, '0'), cid: c || '', nn: '', np: '', date: today(), items: [{ d: '', q: 1, r: 0 }], disc: 0, adv: 0, notes: type == 'Letter' ? '' : S.s.terms, body: '', subj: '', status: ST[type][0], stamp: true, sig: true, lang: 'en', u: {}, isNew: 1 }; tab = 'edit'; render() }
+        const od = id => { ed = JSON.parse(JSON.stringify(S.d.find(d => d.id == id))); tab = 'edit'; render() };
+        const dup = id => { const d = JSON.parse(JSON.stringify(S.d.find(d => d.id == id))); S.n[d.type]++; Object.assign(d, { id: Date.now(), no: T[d.type] + '-' + String(S.n[d.type]).padStart(4, '0'), status: ST[d.type][0], date: today() }); S.d.push(d); save(); render() };
+        const dd = id => { if (confirm('Delete this document permanently?')) { S.d = S.d.filter(d => d.id != id); save(); render() } };
+        function edit() {
+            const d = ed, L = d.type == 'Letter';
+            return `<div class="top"><h1>${d.isNew ? 'New' : 'Edit'} ${d.type} · ${esc(d.no)}</h1><div><button class="btn o" onclick="localStorage.removeItem('uhfw_ed');go('docs')">Cancel</button> <button class="btn" onclick="sv()">Save</button></div></div><div class="ed"><div class="box">
+<label>Customer</label><select onchange="ed.cid=this.value;$('#nc').style.display=this.value?'none':'block';pv()"><option value="">— New customer —</option>${S.c.map(c => `<option value="${c.id}" ${c.id == d.cid ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+<div id="nc" class="g2" style="display:${d.cid ? 'none' : 'grid'}"><input placeholder="Name" value="${esc(d.nn)}" oninput="ed.nn=this.value;pv()"><input placeholder="Phone" value="${esc(d.np)}" oninput="ed.np=this.value;pv()"></div>
+<div class="g2"><div><label>Date</label><input type="date" value="${d.date}" oninput="ed.date=this.value;pv()"></div><div><label>Status</label><select onchange="ed.status=this.value;pv()">${ST[d.type].map(s => `<option ${s == d.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div></div>
+<label>Document language</label><select onchange="ed.lang=this.value;render()"><option value="en" ${d.lang != 'ur' ? 'selected' : ''}>English</option><option value="ur" ${d.lang == 'ur' ? 'selected' : ''}>اردو (Urdu)</option></select>${d.lang == 'ur' ? urBox() : ''}${L ? `<label>Subject</label><input value="${esc(d.subj)}" oninput="ed.subj=this.value;pv()"><label>Letter</label><textarea rows="12" oninput="ed.body=this.value;pv()">${esc(d.body)}</textarea>` : `<label>Items</label><div id="it"></div><button class="btn s o" onclick="ed.items.push({d:'',q:1,r:0});it();pv()">+ Add item</button>
+<div class="g2"><div><label>Discount (Rs.)</label><input type="number" value="${d.disc}" oninput="ed.disc=this.value;pv()"></div><div><label>Advance received (Rs.)</label><input type="number" value="${d.adv}" oninput="ed.adv=this.value;pv()"></div></div><label>Notes / terms</label><textarea rows="3" oninput="ed.notes=this.value;pv()">${esc(d.notes)}</textarea>`}
+<p style="margin-top:10px"><label style="display:inline"><input type="checkbox" style="width:auto" ${d.stamp ? 'checked' : ''} onchange="ed.stamp=this.checked;pv()"> Add stamp</label> &nbsp; <label style="display:inline"><input type="checkbox" style="width:auto" ${d.sig ? 'checked' : ''} onchange="ed.sig=this.checked;pv()"> Add signature</label></p>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn o" onclick="sv(5)">Save as Draft</button><button class="btn" onclick="sv(1)">Print / Save PDF</button><button class="btn" onclick="sv(2)">Send on WhatsApp</button>${d.type == 'Quote' ? '<button class="btn o" onclick="sv(3)">Convert to Invoice</button>' : ''}${d.type == 'Invoice' ? '<button class="btn o" onclick="sv(4)">Make Receipt</button>' : ''}</div>
+<p class="hint">WhatsApp can't attach files automatically: tap Print / Save PDF first, choose "Save as PDF", then attach the file in the chat that opens.</p></div><div><div class="sheet" id="sheet"></div></div></div>`}
+        function it() { $('#it').innerHTML = ed.items.map((i, k) => `<div class="row"><input placeholder="Description" value="${esc(i.d)}" oninput="ed.items[${k}].d=this.value;pv()"><input type="number" value="${i.q}" oninput="ed.items[${k}].q=this.value;pv()"><input type="number" placeholder="Rate" value="${i.r}" oninput="ed.items[${k}].r=this.value;pv()"><button class="btn s r" onclick="ed.items.splice(${k},1);it();pv()">×</button></div>`).join('') }
+        function pv() {
+            if (!$('#sheet')) return; try { localStorage.setItem('uhfw_ed', JSON.stringify(ed)) } catch (e) { } if (ed.type != 'Letter' && !$('#it').children.length) it(); const d = ed, c = cust(d.cid), nm = c.name || d.nn, ph = c.phone || d.np, s = S.s, L = d.type == 'Letter', U = d.lang == 'ur', u = d.u || {}, t = (k, e) => U ? (LBU[k] || e) : e; $('#sheet').className = 'sheet' + (U ? ' rtl' : '');
+            $('#sheet').innerHTML = `<div class="sh-h"><h2>${esc(U ? (s.nameUr || 'استاد حامد فرنیچر ورکس') : s.name)}</h2><p>${U ? 'ماسٹر کارپینٹر · 1984 سے · ' + esc(s.addrUr || 'دھرم پورہ، لاہور') : 'Master Carpenter · Est. 1984 · ' + esc(s.addr)}</p><p>📞 ${esc(s.ph)} · 💬 ${esc(s.wa)} ${esc(s.web)}</p></div><div class="sh-b">
+${L ? '' : `<h2 style="color:var(--m);letter-spacing:2px;text-transform:uppercase;float:${U ? 'left' : 'right'}">${U ? LBU[d.type] : d.type}</h2>`}<p><b>${esc(d.no)}</b> · ${d.date}</p><p style="margin:8px 0 14px">${t('to', 'To')}: <b>${esc(nm || '—')}</b> ${esc(ph)}</p>
+${L ? `<p><b>${esc((U && u.subj) || d.subj)}</b></p><p style="white-space:pre-wrap;margin-top:10px;line-height:1.6">${esc((U && u.body) || d.body)}</p>` : `<table><tr><th>${t('desc', 'Description')}</th><th>${t('qty', 'Qty')}</th><th>${t('rate', 'Rate')}</th><th>${t('amt', 'Amount')}</th></tr>${d.items.map((i, k) => `<tr><td>${esc((U && (u.items || [])[k]) || i.d)}</td><td>${esc(i.q)}</td><td>${fmt(i.r || 0)}</td><td>${fmt((i.q || 0) * (i.r || 0))}</td></tr>`).join('')}</table>
+<div class="tot"><div><span>${t('sub', 'Subtotal')}</span><span>${fmt(sub(d))}</span></div>${+d.disc ? `<div><span>${t('disc', 'Discount')}</span><span>- ${fmt(d.disc)}</span></div>` : ''}<div class="gt"><span>${t('tot', 'Total')}</span><span>${fmt(tot(d))}</span></div>${+d.adv ? `<div><span>${t('adv', 'Advance paid')}</span><span>${fmt(d.adv)}</span></div><div><b>${t('bal', 'Balance due')}</b><b>${fmt(bal(d))}</b></div>` : ''}</div><p style="margin-top:14px;font-size:10px;color:#666;white-space:pre-wrap">${esc((U && u.notes) || d.notes)}</p>`}
+<div class="sign"><div>${d.stamp ? (s.stamp ? `<img src="${s.stamp}" style="max-height:90px">` : `<div class="stamp">${esc(s.name)}<br>LAHORE<br>EST. 1984</div>`) : ''}</div><div style="text-align:center">${d.sig && s.sig ? `<img src="${s.sig}">` : '<div style="height:50px"></div>'}<div style="border-top:1px solid #333;padding-top:3px;font-size:10px">${t('sig', 'Authorised signature')}</div></div></div></div><div class="sh-f">${U ? 'آپ کے اعتماد کا شکریہ — ' + esc(s.nameUr || 'استاد حامد فرنیچر ورکس') : 'Thank you for choosing ' + esc(s.name)}</div>`
+        }
+        function sv(a) {
+            const d = ed; if (!d.cid && a == 5 && !(d.nn || '').trim()) { d.status = ST[d.type][0] } else if (!d.cid) { if (!(d.nn || '').trim()) { alert('Enter a customer name'); return } const c = { id: Date.now() + 1, name: d.nn, phone: d.np, area: '', src: 'Call', st: 'New', note: '' }; S.c.push(c); d.cid = c.id }
+            if (a == 5) d.status = ST[d.type][0]; if (a == 2 && d.status == ST[d.type][0] && d.type != 'Receipt') d.status = 'Sent'; localStorage.removeItem('uhfw_ed'); if (d.isNew) { S.n[d.type]++; delete d.isNew } const i = S.d.findIndex(x => x.id == d.id); i < 0 ? S.d.push(d) : S.d[i] = d; const c = cust(d.cid); if (d.type == 'Quote' && c.st == 'New') c.st = 'Quoted'; if (d.status == 'Paid') c.st = 'Won'; save();
+            if (a == 1) window.print(); else if (a == 2) { const m = (d.lang == 'ur' ? `السلام علیکم ${c.name}، ${S.s.nameUr || 'استاد حامد فرنیچر ورکس'} کی طرف سے آپ کی ${LBU[d.type]} ${d.no} پیش خدمت ہے۔` : `Assalam o Alaikum ${c.name}, please find your ${d.type} ${d.no} from ${S.s.name}.`) + (d.type == 'Letter' ? '' : ` Total: ${fmt(tot(d))}` + (+d.adv ? `, Balance: ${fmt(bal(d))}` : '')) + `. Contact: ${S.s.ph}`; window.open('https://wa.me/' + wa(c.phone) + '?text=' + encodeURIComponent(m)) }
+            else if (a == 3) { d.status = 'Accepted'; save(); const q = d; nd('Invoice', d.cid); Object.assign(ed, { items: JSON.parse(JSON.stringify(q.items)), disc: q.disc, adv: q.adv }); render() }
+            else if (a == 4) { const q = d; nd('Receipt', d.cid); Object.assign(ed, { items: JSON.parse(JSON.stringify(q.items)), disc: q.disc, adv: tot(q), notes: 'Payment received with thanks.' }); render() } else go('docs')
+        }
+        function custV() {
+            const l = S.c.filter(c => JSON.stringify(c).toLowerCase().includes(q.toLowerCase()));
+            return `<div class="top"><h1>Customers & Leads</h1><button class="btn" onclick="ce({id:Date.now(),name:'',phone:'',area:'',src:'Call',st:'New',note:'',isNew:1})">+ Add</button></div><input placeholder="Search…" value="${esc(q)}" onchange="q=this.value;render()" style="margin-bottom:10px">${l.length ? `<div style="overflow-x:auto"><table><tr><th>Name</th><th>Phone</th><th>Area</th><th>Source</th><th>Status</th><th>Docs</th></tr>${l.map(c => `<tr onclick="cid=${c.id};tab='cdet';render()" style="cursor:pointer"><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.area)}</td><td>${esc(c.src)}</td><td><span class="tag ${c.st}">${c.st}</span></td><td>${S.d.filter(d => d.cid == c.id).length}</td></tr>`).join('')}</table></div>` : '<p class="hint">No customers yet. Add one when a call, WhatsApp or website enquiry comes in.</p>'}`
+        }
+        let cx; const ce = c => { cx = c; tab = 'cedit'; render() };
+        function cedit() {
+            const c = cx, f = (k, l) => `<label>${l}</label><input value="${esc(c[k])}" oninput="cx.${k}=this.value">`;
+            return `<div class="top"><h1>${c.isNew ? 'New' : 'Edit'} customer</h1></div><div class="box" style="max-width:520px">${f('name', 'Name')}${f('phone', 'Phone / WhatsApp')}${f('area', 'Area in Lahore')}<label>Enquiry came from</label><select onchange="cx.src=this.value">${['Website form', 'WhatsApp', 'Call', 'Facebook', 'Instagram', 'Referral', 'Walk-in'].map(s => `<option ${s == c.src ? 'selected' : ''}>${s}</option>`).join('')}</select><label>Status</label><select onchange="cx.st=this.value">${['New', 'Quoted', 'Won', 'Lost'].map(s => `<option ${s == c.st ? 'selected' : ''}>${s}</option>`).join('')}</select><label>Follow-up reminder date</label><input type="date" value="${esc(c.fu)}" oninput="cx.fu=this.value"><label>Notes (sizes, materials, visit date…)</label><textarea rows="4" oninput="cx.note=this.value">${esc(c.note)}</textarea><p style="margin-top:12px"><button class="btn" onclick="if(!cx.name.trim())return alert('Name required');delete cx.isNew;const i=S.c.findIndex(x=>x.id==cx.id);i<0?S.c.push(cx):S.c[i]=cx;save();go('cust')">Save</button> <button class="btn o" onclick="go('cust')">Cancel</button></p></div>`
+        }
+        function cdet() {
+            const c = cust(cid), l = S.d.filter(d => d.cid == c.id).sort((a, b) => b.id - a.id), paid = l.filter(d => d.type == 'Invoice' && d.status == 'Paid').reduce((a, d) => a + tot(d), 0);
+            return `<div class="top"><h1>${esc(c.name)} <span class="tag ${c.st}">${c.st}</span></h1><div><button class="btn s o" onclick="go('cust')">Back</button> <button class="btn s" onclick="ce(cust(${c.id}))">Edit</button> <button class="btn s r" onclick="if(confirm('Delete customer? Their documents stay.')){S.c=S.c.filter(x=>x.id!=${c.id});save();go('cust')}">Delete</button></div></div>
+<div class="box" style="margin-bottom:14px"><p>📞 ${esc(c.phone)} · 📍 ${esc(c.area) || '—'} · Source: ${esc(c.src)}</p><p class="hint" style="white-space:pre-wrap">${esc(c.note)}</p><p>Total paid: <b>${fmt(paid)}</b></p><p style="margin-top:8px"><a class="btn s" href="tel:${esc(c.phone)}" style="text-decoration:none">Call</a> <button class="btn s" onclick="window.open('https://wa.me/${wa(c.phone)}')">WhatsApp</button> <button class="btn s o" onclick="nd('Quote',${c.id})">+ Quote</button> <button class="btn s o" onclick="nd('Invoice',${c.id})">+ Invoice</button> <button class="btn s o" onclick="nd('Letter',${c.id})">+ Letter</button></p></div><h3 style="margin-bottom:8px">History</h3>${dt(l)}`
+        }
+        function set() {
+            const s = S.s, f = (k, l) => `<div><label>${l}</label><input value="${esc(s[k])}" oninput="S.s.${k}=this.value"></div>`;
+            return `<div class="top"><h1>Settings</h1></div><div class="box"><h3>Business details (appear on every document)</h3><div class="g2">${f('name', 'Business name')}${f('ph', 'Phone')}${f('wa', 'WhatsApp')}${f('addr', 'Address')}${f('web', 'Website')}${f('nameUr', 'Business name (Urdu)')}${f('addrUr', 'Address (Urdu)')}</div><label>Default quote/invoice terms</label><textarea rows="3" oninput="S.s.terms=this.value">${esc(s.terms)}</textarea><p style="margin-top:8px"><button class="btn" onclick="save();alert('Saved')">Save details</button></p></div>
+<div class="box" style="margin-top:14px"><h3>Signature</h3><p class="hint">Sign with finger or mouse, or upload a photo of the signature on white paper.</p><canvas id="pad" width="360" height="140"></canvas><p style="margin-top:6px"><button class="btn s" onclick="S.s.sig=$('#pad').toDataURL();save();alert('Signature saved')">Save signature</button> <button class="btn s o" onclick="pad(1)">Clear</button> <button class="btn s r" onclick="S.s.sig='';save();alert('Removed')">Remove</button> <input type="file" accept="image/*" onchange="up(this,'sig')" style="width:auto"></p>${s.sig ? `<img src="${s.sig}" style="max-height:60px">` : ''}</div>
+<div class="box" style="margin-top:14px"><h3>Stamp</h3><p class="hint">Without an upload, a neat round stamp with the business name is generated. Or upload a scan/photo of his real rubber stamp.</p><input type="file" accept="image/*" onchange="up(this,'stamp')" style="width:auto"> <button class="btn s r" onclick="S.s.stamp='';save();alert('Using default stamp')">Use default</button></div>
+${FBON ? `<div class="box" style="margin-top:14px"><h3>Security</h3><p class="hint">Use a long, unique password. You are signed out automatically after 20 minutes of inactivity and when the tab is closed.</p><button class="btn s o" onclick="fbReset()">Email me a password reset link</button></div>` : ''}<div class="box" style="margin-top:14px"><h3>Backup</h3><p class="hint">Your data is saved online when signed in, with a copy in this browser. Download a backup now and then.</p><button class="btn" onclick="bk()">Download backup</button> <input type="file" accept=".json" onchange="rs(this)" style="width:auto"></div>`
+        }
+        function pad(clr) {
+            const c = $('#pad'), x = c.getContext('2d'); if (clr) x.clearRect(0, 0, c.width, c.height); x.lineWidth = 2.5; x.lineCap = 'round'; x.strokeStyle = '#1E120A'; let on = 0; const p = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height] };
+            c.onpointerdown = e => { on = 1; c.setPointerCapture(e.pointerId); x.beginPath(); x.moveTo(...p(e)) }; c.onpointermove = e => { if (on) { x.lineTo(...p(e)); x.stroke() } }; c.onpointerup = () => on = 0
+        }
+        function up(el, k) { const f = el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), z = Math.min(1, 300 / im.width); c.width = im.width * z; c.height = im.height * z; const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height); S.s[k] = c.toDataURL('image/png'); save(); render() }; im.src = r.result }; r.readAsDataURL(f) }
+        function bk() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'hamid-backup-' + today() + '.json'; a.click() }
+        function rs(el) { const f = el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.c || !d.d || !d.s) throw 0; if (confirm('Replace current data with this backup?')) { S = d; save(); render() } } catch (e) { alert('Not a valid backup file') } }; r.readAsText(f) }
+        const LBU = { Quote: 'کوٹیشن', Invoice: 'انوائس', Letter: 'خط', Receipt: 'رسید', to: 'بنام', desc: 'تفصیل', qty: 'تعداد', rate: 'ریٹ', amt: 'رقم', sub: 'ذیلی میزان', disc: 'رعایت', tot: 'کل رقم', adv: 'ایڈوانس وصول', bal: 'بقایا رقم', sig: 'مجاز دستخط' };
+        function urBox() { const d = ed, u = d.u = d.u || {}, L = d.type == 'Letter'; return `<div class="box" style="background:#fbf6ea;margin-top:8px"><button class="btn s" id="trb" onclick="trAll()">Translate to Urdu</button><p class="hint">Automatic translation can be wrong. Read and correct the Urdu below before sending. Add items first, then translate.</p>${L ? `<label>Subject (Urdu)</label><input class="rtl" value="${esc(u.subj)}" oninput="ed.u.subj=this.value;pv()"><label>Letter (Urdu)</label><textarea class="rtl" rows="8" oninput="ed.u.body=this.value;pv()">${esc(u.body)}</textarea>` : `${d.items.map((i, k) => `<label>Item ${k + 1} (Urdu)</label><input class="rtl" value="${esc((u.items || [])[k])}" oninput="(ed.u.items=ed.u.items||[])[${k}]=this.value;pv()">`).join('')}<label>Notes (Urdu)</label><textarea class="rtl" rows="3" oninput="ed.u.notes=this.value;pv()">${esc(u.notes)}</textarea>`}</div>` }
+        async function tr(t) { t = (t || '').trim(); if (!t) return ''; const o = []; for (const l of t.split('\n')) { if (!l.trim()) { o.push(''); continue } const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(l.slice(0, 480)) + '&langpair=en|ur'), j = await r.json(); if (j.responseStatus != 200) throw 0; o.push(j.responseData.translatedText) } return o.join('\n') }
+        async function trAll() { const b = $('#trb'), d = ed; b.disabled = true; b.textContent = 'Translating…'; try { const u = {}; if (d.type == 'Letter') { u.subj = await tr(d.subj); u.body = await tr(d.body) } else { u.items = []; for (const i of d.items) u.items.push(await tr(i.d)); u.notes = await tr(d.notes) } d.u = u; render() } catch (e) { alert('Translation failed or daily limit reached. You can type the Urdu yourself.'); b.disabled = false; b.textContent = 'Translate to Urdu' } }
+        function fu() { const l = S.c.filter(c => c.fu && c.fu <= today() && !['Won', 'Lost'].includes(c.st)); return l.length ? `<div class="box" style="margin-bottom:14px"><h3>Follow up today</h3>${l.map(c => `<p style="margin-top:6px"><b>${esc(c.name)}</b> · ${esc(c.phone)} <button class="btn s" onclick="window.open('https://wa.me/${wa(c.phone)}')">WhatsApp</button> <button class="btn s o" onclick="cid=${c.id};tab='cdet';render()">Open</button></p>`).join('')}</div>` : '' }
+        const resume = () => { ed = JSON.parse(localStorage.getItem('uhfw_ed')); tab = 'edit'; render() };
+        function mp(id) { const d = S.d.find(x => x.id == id); d.status = 'Paid'; d.adv = tot(d); const c = cust(d.cid); if (c.st) c.st = 'Won'; save(); render() }
+        function loginV() {
+            return `<div class="box" style="max-width:340px;width:100%;margin:12vh auto;align-self:flex-start;height:fit-content">
+                <h2 class="serif">Ustad Hamid <span style="color:var(--g)">Admin</span></h2>
+                <label>Email</label><input id="le" type="email" autocomplete="username">
+                <label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')fbLogin($('#le').value,$('#lp').value)">
+                <p style="color:#A32D2D;font-size:12px;min-height:18px">${window.lerr || ''}</p>
+                <button id="lb" class="btn" style="width:100%" onclick="fbLogin($('#le').value,$('#lp').value)">Sign in</button>
+            </div>`;
+        }
+        render();
+        if (FBON) bar(1);
+    </script>
+    <script type="module">
+        if (FBON) {
+            const U = "https://www.gstatic.com/firebasejs/10.14.1/";
+            const { initializeApp } = await import(U + "firebase-app.js"), { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserSessionPersistence, sendPasswordResetEmail } = await import(U + "firebase-auth.js"), { getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot } = await import(U + "firebase-firestore.js");
+            const app = initializeApp(FBCFG), auth = getAuth(app), db = getFirestore(app); await setPersistence(auth, browserSessionPersistence);
+            let last = { c: {}, d: {}, m: '' }, unsub = [], busy = 0, chain = Promise.resolve();
+            window.fbLogin = async (e, p) => { const L = JSON.parse(localStorage.getItem('uhfw_lk') || '{"n":0,"t":0}'); if (L.t > Date.now()) { window.lerr = 'Too many attempts. Try again in ' + Math.ceil((L.t - Date.now()) / 60000) + ' min.'; render(); return } window.lerr = ''; const lb = document.getElementById('lb'); if (lb) { lb.disabled = true; lb.textContent = 'Signing in…'; } bar(1); try { await signInWithEmailAndPassword(auth, e, p); localStorage.removeItem('uhfw_lk') } catch (x) { L.n++; if (L.n >= 5) { L.t = Date.now() + 15 * 60000; L.n = 0 } localStorage.setItem('uhfw_lk', JSON.stringify(L)); window.lerr = x.code == 'auth/network-request-failed' ? 'No internet connection.' : 'Wrong email or password.'; bar(0); render() } };
+            window.fbReset = async () => { try { await sendPasswordResetEmail(auth, window.user.email); alert('Reset link sent to ' + window.user.email) } catch (e) { alert('Could not send: ' + e.message) } };
+            let idle; const rs = () => { clearTimeout(idle); if (window.user) idle = setTimeout(() => { window.lerr = 'Signed out after 20 minutes of inactivity.'; signOut(auth) }, 20 * 60000) };['pointerdown', 'keydown', 'touchstart'].forEach(v => addEventListener(v, rs));
+            window.fbOut = () => signOut(auth);
+            const run = async () => {
+                for (const [k, col] of [['c', 'customers'], ['d', 'docs']]) {
+                    const cur = {}; S[k].forEach(x => cur[x.id] = JSON.stringify(x));
+                    for (const id in cur) if (last[k][id] !== cur[id]) { await setDoc(doc(db, col, String(id)), JSON.parse(cur[id])); last[k][id] = cur[id] }
+                    for (const id in last[k]) if (!(id in cur)) { await deleteDoc(doc(db, col, String(id))); delete last[k][id] }
+                }
+                const m = JSON.stringify({ n: S.n, s: S.s }); if (m !== last.m) { await setDoc(doc(db, 'meta', 'main'), JSON.parse(m)); last.m = m }
+            };
+            window.cloudSave = () => { if (!window.user) return; busy++; bar(1); chain = chain.then(run).catch(e => alert('Cloud save failed: ' + e.message)).finally(() => { busy--; if (!busy) bar(0); }); return chain };
+            const editing = () => ['edit', 'cedit', 'set'].includes(tab),
+                upd = () => { try { localStorage.setItem('uhfw', JSON.stringify(S)) } catch (e) { } if (!editing()) render() };
+            onAuthStateChanged(auth, async u => {
+                unsub.forEach(f => f()); unsub = []; window.user = u; rs(); bar(1);
+                if (!u) { localStorage.removeItem('uhfw'); bar(0); render(); return }
+                try { const m = await getDoc(doc(db, 'meta', 'main')); if (!m.exists()) await cloudSave() } catch (e) { alert('Database error: ' + e.message) }
+                unsub.push(onSnapshot(doc(db, 'meta', 'main'), s => { if (busy || s.metadata.hasPendingWrites || !s.exists()) return; const d = s.data(); S.n = d.n; S.s = d.s; last.m = JSON.stringify(d); upd() }));
+                [['customers', 'c'], ['docs', 'd']].forEach(([col, k]) => unsub.push(onSnapshot(collection(db, col), s => { if (busy || s.metadata.hasPendingWrites) return; S[k] = s.docs.map(x => x.data()); last[k] = {}; S[k].forEach(x => last[k][x.id] = JSON.stringify(x)); upd() })));
+                const seen = new Set();
+                unsub.push(onSnapshot(collection(db, 'leads'), s => s.docs.forEach(async x => {
+                    if (seen.has(x.id)) return; seen.add(x.id); const l = x.data(), c = { id: Date.now() + Math.floor(Math.random() * 1000), name: l.name || 'Website visitor', phone: l.phone || '', area: l.area || '', src: 'Website form', st: 'New', note: (l.service ? 'Service: ' + l.service + '\n' : '') + (l.message || '') };
+                    try { await setDoc(doc(db, 'customers', String(c.id)), c); await deleteDoc(x.ref) } catch (e) { seen.delete(x.id) }
+                })));
+                render()
+            });
+        }
+    </script>
+</body>
+
+</html>
