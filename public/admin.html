@@ -585,7 +585,8 @@ ${FBON ? `<div class="box" style="margin-top:14px"><h3>Security</h3><p class="hi
                     if (seen.has(x.id)) return; seen.add(x.id); const l = x.data(), c = { id: Date.now() + Math.floor(Math.random() * 1000), name: l.name || 'Website visitor', phone: l.phone || '', area: l.area || '', src: 'Website form', st: 'New', note: (l.service ? 'Service: ' + l.service + '\n' : '') + (l.message || '') };
                     try { await setDoc(doc(db, 'customers', String(c.id)), c); await deleteDoc(x.ref) } catch (e) { seen.delete(x.id) }
                 })));
-                render()
+                render();
+                bar(0);
             });
         }
     </script>
